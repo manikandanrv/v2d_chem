@@ -1,0 +1,16 @@
+Session checkpoint saved. Memory now reflects what's landed and what's next — a fresh session opening MEMORY.md will see:
+
+Current state (as of 2026-05-16, both uncommitted in working tree):
+
+MMI-A foundation (migration 941f4027c56d) — item_category, reorder_policy, stock_count CRUD + sidebar restructure + ~13 IAM verbs
+Items rebrand (migration c4d3a2b1e905) — usable_as_sales / usable_as_raw_material / usable_as_wastage flags on master.product + filter endpoints + UI rebrand
+What's next — MMI-B: Material Request workflow. The user's sidebar already has stubs at /inventory/material-requests, /inventory/issues, and /inventory/transfers; MMI-B is the phase that wires them. Scope per the saved roadmap:
+
+Schema — production.material_request + material_request_line, production.material_return, plus material_request_id + machine_id FKs on the existing prod_material_issue. State machine: DRAFT → SUBMITTED → APPROVED → ISSUED → CLOSED.
+Service — app/modules/production/material_request_service.py with transition guards, BoM-driven auto-generate ("Request Materials from BoM" given a Production Order + qty_planned).
+Endpoints — POST /api/v1/production/material-requests, plus the standard transition verbs (/submit, /approve, /reject, /issue, /close, /cancel).
+UI — request entry, approval queue, return entry; replace the MmiStubPage shells at /inventory/material-requests and /inventory/issues.
+Tests — workflow round-trip + each rejected transition + machine-attached issue posts a real inventory_txn of kind ISSUE.
+Subsequent queue: MMI-C (StockCount state transitions — tables already exist), MMI-D (Stock Adjustment + Wastage doc workflows), MMI-E (Reservation workbench + multi-level BOM explosion), MMI-F (FIFO valuation layers), MMI-G (Replenishment consuming the MMI-A reorder_policy), MMI-H (mobile QR scan + voice), MMI-I (PO Vision-Scan via Gemini), MMI-J (Scrap-sale workflow over the usable_as_wastage flag).
+
+To resume in a new session, just say "continue MMI-B" — the memory has everything needed.

@@ -1,0 +1,27 @@
+1. Inventory:
+    In the inventory module, the action button to create new Lots, Locations not present. Also an option to edit and delete items must be present.
+    Note: This must be common for all screens with all Tabs (non-status such as Approved,Draft etc) with different types of data.
+
+2. Item Category
+   UI is not present. Please implement UI.
+
+3. Suppliers
+   Can you provide a way to attach items to suppliers , to identify which Supplier provides what types of items/variants. Also price of items from suppliers etc. This can also be an upload per supplier of items supplied from csv file.
+   Of course add, edit, delete options.
+
+4. Reorder Policies
+   This has no UI. Implement the UI as in similar to the other modules.
+
+5. Stock Count:
+   Can you add a way to edit stock count and update stock based on update considering previous incorrect stock count as well.
+
+6. Stock Transfers
+   UI not implemented, also guide does not detail it.
+
+7. In all pages, after clicking Open, the Open Dialog opens for stock etc.
+This has action buttons such as Approve, cancel. The form/dialog must close automatically after an action is made.
+The cancel status button must clearly state, "Cancel this stock Adjustment" etc.
+Add a close button to close without updating.
+
+8. Traceability
+  Traceability menu does not have a UI. Implement UI.

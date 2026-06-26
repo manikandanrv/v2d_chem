@@ -1,0 +1,19 @@
+Implement Rate Limiting (Crucial for /token)
+Because bots are actively hitting your /api/v1/auth/token endpoint, you must prevent them from making thousands of guesses.
+
+Use a library like slowapi (a FastAPI port of Flask-Limiter).
+
+Example Setup:
+
+from slowapi import Limiter, _rate_limit_exceeded_responder
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_responder)
+
+@app.post("/api/v1/auth/token")
+@limiter.limit("5/minute") # Allow only 5 login attempts per minute per IP
+async def login(request: Request):
+    ...

@@ -1,0 +1,9 @@
+# Flutter `gen_l10n` config — pulled in by `flutter pub get` because
+# `pubspec.yaml` sets `flutter.generate: true`. Adds a typed
+# `AppLocalizations.of(context)` getter for every key in the .arb files.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+synthetic-package: false
+output-dir: lib/i18n

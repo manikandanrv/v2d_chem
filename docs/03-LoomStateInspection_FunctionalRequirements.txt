@@ -1,0 +1,31 @@
+Loom-state (or greige) fabric inspection is the critical, initial quality control process where woven fabric is examined immediately after leaving the loom, before any finishing treatments like dyeing, washing, or coating. The goal is to detect weaving defects and ensure the fabric meets specifications before costly, irreversible processing. 
+Key Aspects of Loom-State Inspection
+Purpose: Identifies defects such as broken ends/picks, oil stains, holes, mispicks, and weft/warp flaws to prevent producing defective finished goods.
+Common Defects: Major issues identified include slubs, holes, missing yarn, end-outs, oil stains, broken threads, and density variations.
+Methods:
+Manual Inspection: An inspector checks the fabric on a table with backlighting.
+On-Loom (Online) Automated Inspection: Systems using cameras (e.g., Uster Q-Bar 2 or COMVIS Profiler) are mounted directly on the loom to detect faults instantly, preventing long-running defects.
+Grading Standards: The 4-Point System is the most common, assigning penalty points for defects based on their size. 
+
+comvis.com
+ +4
+Advantages of Early Inspection
+Reduces Waste: Identifies defects at the source, allowing for immediate correction.
+Cost-Effective: Prevents the cost of dyeing and finishing already defective fabric.
+Improved Quality: Ensures that only high-quality fabric moves to the next stage. 
+
+comvis.com
+ +4
+Common Defects Checklist
+Broken Warp/Weft Ends: Missing or broken threads.
+Oil Stains: Contamination from machinery.
+Holes/Tears: Physical damages to the fabric.
+Weft/Warp Defects: Improper interlacing (e.g., Reed marks, Wrong draw). 
+For detailed, automated solutions, companies like Uster Technologies (Uster Fabriq Vision) and BMSvision (Cyclops) offer advanced vision systems for both on-loom and off-loom inspection. 
+
+Uster Technologies
+ +4
+To narrow this down, I can:
+Detail the 4-Point System penalty calculation.
+List the top 4-5 automated inspection manufacturers and their specialties.
+Provide a checklist for setting up a manual inspection station.

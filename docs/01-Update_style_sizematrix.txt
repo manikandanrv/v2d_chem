@@ -1,0 +1,86 @@
+Short answer: partially, not in apparel-specific form. Here's what's in vs. missing.
+
+What we have today (in master.*)
+Capability	Coverage
+Product family + variants	Product + ProductVariant
+Attributes (typed)	ProductAttribute + ProductAttributeValue (STRING/NUMBER/BOOL/ENUM)
+Customer article mapping	CustomerArticleLink
+Rules-based BOM	Bom + BomLine with selector JSON + is_default
+Rules-based routing	Routing + RoutingOperation with selector JSON
+Selector resolver	master.service.resolve_bom / resolve_routing
+GSM, width_cm denormalized	yes (planning attributes)
+This is good for yarn/fabric (which is what Phase 1's E2E exercises). It is not yet apparel/garment-shaped.
+
+Gaps vs. Datatex NOW Style Master
+No style entity per se. Product is generic ("YARN/FABRIC/ACCESSORY/CHEMICAL/FG"). There's no first-class Style with apparel semantics (style_number, season, garment_type).
+No 9-secondary-key matrix. ProductAttribute is flat. We don't model the apparel keying convention (season + brand + garment_type + fabric_type + style_number + ...) as a structured grouping.
+No size/color matrix as SKU generator. Today each ProductVariant is created one-by-one. Datatex generates the full Color × Size matrix from the style + axes. Missing: style_axis (COLOR, SIZE) + style_axis_value + auto-explosion into variants/SKUs.
+No spec sheet. No spec_sheet / spec_version table — that was deferred to Phase 2b in the plan, but it's the heart of apparel PDM (POMs, grading rules, tolerances).
+Sample lifecycle / approval state. lifecycle enum (DRAFT/SAMPLED/APPROVED/ACTIVE/OBSOLETE) exists on Product/Variant, but no sample_request, no fit/PP/TOP sample tracking.
+Consumption-rule-driven BOM. Our BOM lines use a flat qty per UoM. Apparel needs consumption rules — e.g., fabric consumption per garment varies by size/color via a marker length curve. Possible today as JSON in selector, but no first-class consumption_rule model.
+Trims/labels/packaging components. Product.type has ACCESSORY but no apparel-specific shape (trim category, attach-point, color matching to body).
+What was already deferred per DEVELOPMENT_PLAN.md
+The plan explicitly punts these to Phase 2b "Advanced PDM": spec_sheet, spec_version, recipe, recipe_step, and elevation of resolution to a proper rule engine. So the Style Master gap was a known scope choice for Phase 1, not an oversight — but the data model also doesn't yet have the apparel-style keying or the SKU matrix generator that Datatex centers on.
+
+Recommendation if you want it apparel-ready
+A focused Phase 1b+ Style Master extension before Phase 2 — roughly:
+
+New tables: master.style (with up to 9 secondary keys), master.style_axis (COLOR/SIZE/FIT/LENGTH), master.style_axis_value, master.style_sku (the matrix cell, FKs to a ProductVariant).
+Service: explode_style_matrix(style_id) that creates one ProductVariant + style_sku row per (axis_value tuple).
+Optional: lift ProductAttribute into a first-class apparel attribute set (season, garment_type, fabric_type, brand, gender, age_group) with a seed.
+Spec sheet stays Phase 2b; consumption-rule BOM stays Phase 2b.
+Want me to plan that as a focused sub-phase (call it Phase 1k Style Master) before moving to Phase 2, or fold it into Phase 2b alongside spec sheets?
+
+plan that as a focused sub-phase (call it Phase 1k Style Master) before moving to Phase 2,
+Phase 1k Style Master — Plan
+Goal: extend master.* with apparel-specific Style data so the same backbone serves yarn/fabric AND garment styles, without rewriting Phase 1a–1j.
+
+New tables (all in master schema, RLS-scoped)
+Table	Purpose	Key columns
+master.style	First-class apparel style (header)	id, style_number (unique with tenant), name, product_id (FK back to family), season, brand, garment_type, fabric_type, gender, age_group, fit, collection, lifecycle (DRAFT/SAMPLED/APPROVED/ACTIVE/OBSOLETE), customer_id (nullable for branded vs. private label), notes
+master.style_axis	Variability dimensions for a style	id, style_id, kind (COLOR/SIZE/FIT/LENGTH/CUSTOM), code, name, sequence (ordering)
+master.style_axis_value	Discrete values along an axis	id, style_axis_id, code (e.g. "M", "NAVY"), name, sequence, extra JSON (color hex, size measurements)
+master.style_sku	Materialized matrix cell	id, style_id, product_variant_id (FK to created variant), axis_values JSON ({COLOR:NAVY, SIZE:M}), unique on (tenant_id, style_id, axis_values)
+master.consumption_rule	Per-style fabric/trim consumption	id, style_id, component_variant_id, axis_predicate JSON (e.g. {SIZE:M} or {} = all), qty_per_garment, uom_id, scrap_pct. Walked at MRP/costing time.
+master.style_secondary_key	Optional 9-key catalog	id, code (1-9), name ("Season", "Garment Type"…), is_required. Tenant-configurable list, seeded from a default.
+Product.type ENUM gets one new value: GARMENT. Existing rows untouched.
+
+Services (in master.service)
+create_style(payload) — header insert + creates implicit Product (type=GARMENT) if not supplied, bound by style_number.
+explode_style_matrix(style_id) — Cartesian product of axis values → creates one ProductVariant per cell + one style_sku linking it. Variant code = {style_number}-{axis_value_codes} (e.g. SS26-TS001-NAVY-M). Idempotent: re-runs add only newly-introduced cells, never duplicate or delete.
+resolve_consumption(style_id, axis_values, garment_qty) — walks consumption_rule rows whose axis_predicate is a subset of the requested cell, sums qty_per_garment × scrap_factor × garment_qty, returns a list of (component_variant_id, qty, uom). Phase 1g MRP and Phase 1i costing rollup will call this for GARMENT products in Phase 2 wiring; for now it's a standalone helper.
+generate_bom_from_consumption(style_id, axis_values) — convenience: turns resolve_consumption output into a BOM + BomLine rows so the existing planning/costing path keeps working unchanged.
+Endpoints (/api/v1/master/styles/...)
+Method	Path	Body / behavior
+POST	/styles	create style header
+GET	/styles, /styles/{id}	list / fetch
+POST	/styles/{id}/axes	add axis (COLOR/SIZE/…)
+POST	/styles/{id}/axes/{axis_id}/values	add axis value
+POST	/styles/{id}/explode	run explode_style_matrix, returns {created_variants, created_skus, sku_ids}
+GET	/styles/{id}/skus	list materialized matrix
+POST	/styles/{id}/consumption-rules	add rule
+POST	/styles/{id}/resolve-consumption	body {axis_values, qty} → preview component requirements
+POST	/styles/{id}/generate-bom	body {axis_values, code, name} → writes BOM + BomLines, returns BOM id
+POST	/style-secondary-keys (CRUD)	tenant-configurable 9-key catalog
+Bootstrap seed
+Extend scripts/bootstrap.py with a default 9-key catalog: 1=Season, 2=Brand, 3=Garment Type, 4=Fabric Type, 5=Style Number, 6=Gender, 7=Age Group, 8=Fit, 9=Collection. Tenant can edit/disable.
+
+Migration
+alembic revision --autogenerate -m phase1k_style_master. Add the new ENUM value GARMENT via ALTER TYPE product_type ADD VALUE (cannot be done in a transaction in older Postgres; use op.execute with COMMIT; boundaries — Postgres 17 supports ADD VALUE IF NOT EXISTS inside a transaction). RLS on all 6 new tables.
+
+Tests (tests/integration/test_phase1k_style.py)
+Create style with 9 secondary keys + 2 axes (COLOR: NAVY/WHITE, SIZE: S/M/L) → explode → 6 variants + 6 SKUs created. Variant codes match {style_number}-{COLOR}-{SIZE}.
+Re-explode is idempotent: count stays at 6.
+Add a third color (BLACK) → re-explode adds 3 new SKUs; total 9.
+Consumption rule: {} predicate = 1.5m fabric/garment, scrap 5%; {SIZE:L} predicate overrides to 1.7m. resolve_consumption({SIZE:M}, qty=10) returns 15.75m; resolve_consumption({SIZE:L}, qty=10) returns 17.85m.
+generate_bom_from_consumption produces a Bom + BomLine resolvable by the existing master_service.resolve_bom for the SKU's variant. Existing planning/costing code paths work unchanged.
+Customer-article link can target a style_sku.product_variant_id so SO line resolution still works.
+Out of scope (still Phase 2b)
+spec_sheet / spec_version (POMs, grading)
+recipe / recipe_step (process spec sheets)
+Sample lifecycle (sample_request, fit/PP/TOP samples)
+Marker length / nest optimization tied to consumption rules
+Cadence
+One commit. Pattern matches Phase 1a–1j: models → schemas → service → router → migration with RLS → integration test → SESSION_LOG entry.
+Estimated 6 tables + ~8 endpoints + ~6 test cases.
+Phase 1 E2E gate (tests/e2e/phase_1/test_o2c.py) is not modified — it exercises the yarn/fabric path which remains the canonical regression. A Phase 2 E2E gate will exercise the garment style path.

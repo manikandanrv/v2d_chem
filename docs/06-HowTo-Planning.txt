@@ -1,0 +1,1 @@
+Run it: cd web && npm install && npm run dev → /planning. Drag a few bars, hit Ctrl+Z to undo. Pick a second scenario in the panel and click Compare to see the narrative + machine-diff modal.

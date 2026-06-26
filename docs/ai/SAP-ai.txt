@@ -1,0 +1,336 @@
+Why LLM Adoption Breaks at Scale 
+
+Most organisations begin their AI journey using one of the following approaches: 
+
+Directly consuming LLM APIs from providers (OpenAI, Anthropic, Google, etc.) 
+Using hyperscaler AI platforms 
+Hosting open‑source LLMs themselves 
+All three approaches work technically, but usually fail operationally. 
+
+Common challenges customers experience include: 
+
+Multiple API keys, vendors, contracts, and billing models 
+No consistent governance across teams and applications 
+Difficulty tracking usage, cost, and lifecycle ownership 
+Rebuilding integrations every time a model changes 
+High security and compliance risk due to uncontrolled access 
+I will again speak in reference to the Gartner prediction. Gartner predicts that by 2026, 60% of AI projects will be abandoned because they are not supported by enterprise‑ready data and governance foundations. The issue is not AI ambition, it is enterprise readiness. 
+
+Why “Just Using an LLM” Is a Risk 
+
+AI without governance is not just inefficient, it is risky. Now let me talk about some real time instances of this risk.  
+
+IBM Cost of a Data Breach Report highlights that: 
+
+The global average cost of a data breach reached USD 4.88 million 
+Over 70% of breached organisations experienced operational disruption 
+Organisations using AI and automation in security reduced breach costs by ~USD 2.2 million on average 
+LLMs introduce new attack surfaces: 
+
+Prompts containing sensitive data - this seems to be one of the most pressing and non-compromising problems 
+Uncontrolled connectors 
+Hardcoded API keys 
+Shadow AI usage across teams 
+Without a governed AI platform, these risks multiply quickly. 
+
+What SAP AI Core and SAP AI Launchpad Actually Do?
+
+Think of SAP AI Core and SAP AI Launchpad as two layers of the same enterprise AI foundation. 
+
+SAP AI Core – The Runtime Engine 
+SAP AI Core is the execution layer: 
+It runs AI workloads
+Hosts and serves models 
+Exposes APIs to applications 
+Scales securely using managed infrastructure 
+It is where AI actually “runs”. 
+
+SAP AI Launchpad – The Enterprise Control Plane 
+
+SAP AI Launchpad is the governance and lifecycle cockpit: 
+
+AI scenario lifecycle management 
+Prompt lifecycle management (create, test, version, retire) 
+Consumption and usage analytics 
+Central administration and access control 
+A single UI across all AI runtimes (including AI Core) 
+Together, they form a platform that allows enterprise‑grade AI, not just AI experiments.  
+
+Multi‑Model Without Multi‑Integration Chaos 
+
+Through SAP AI Core’s Generative AI Hub, customers can access multiple foundation models via a single, governed interface, including: 
+
+Azure OpenAI models 
+AWS Bedrock models (e.g. Anthropic) 
+Google Vertex AI models (e.g. Gemini) 
+Open‑source models hosted in SAP AI Core 
+Mistral AI models 
+IBM foundation models 
+SAP foundation models such as SAP RPT‑1 and SAP‑ABAP‑1 to name a few
+Business value: 
+Customers can choose the right model for the right use case and trust me that too without rewriting applications or breaking governance every time they switch. 
+
+Why This Is Cheaper Over Time (Based on Illustrative Economics - my favorite) 
+
+While individual LLM APIs may look cheaper initially, customers often underestimate hidden costs: 
+
+Duplicate integrations per model and per application 
+Separate governance implementations per team 
+Re‑certification and compliance reviews for every provider 
+Cost overruns due to lack of usage visibility 
+With SAP AI Core + Launchpad: 
+
+One integration layer supports multiple models 
+One governance model scales across teams 
+Central usage statistics enable proactive cost control 
+Model switching becomes configuration, not redevelopment 
+Illustrative outcome observed in practice (this are just illustrative numbers): 
+
+25–40% reduction in duplicated integration effort 
+20–30% reduction in governance and operational overhead 
+Faster time‑to‑production for new AI use cases 
+Two Concrete Business Use Cases 
+
+Use Case 1: HR – Workforce Attrition Intelligence and HR Copilot 
+
+Problem: 
+HR leaders struggle to identify attrition risk early and take consistent action. 
+
+Solution pattern: 
+
+Structured prediction models identify attrition risk using tenure, compensation, overtime, engagement, and promotion history 
+An LLM‑powered HR copilot explains risk drivers and recommends retention actions 
+SAP AI Launchpad governs prompt versions, HR data access, and auditability 
+Business value: 
+
+Earlier intervention 
+Reduced attrition costs 
+Consistent decision‑making across managers 
+Fully governed AI in a people‑sensitive domain 
+Without AI Core + Launchpad, teams typically struggle to align security, explainability, and lifecycle ownership. 
+
+Use Case 2: Finance – Payment Risk Prediction and AP Copilot 
+
+Problem: 
+Late payments and invoice exceptions negatively affect cash flow and working capital. 
+
+Solution pattern: 
+
+AI Core hosts prediction models to identify payment delay risk 
+An LLM copilot summarises invoice issues, explains block reasons, and drafts supplier communications 
+Launchpad manages lifecycle, roles, and consumption visibility 
+Business value: 
+
+Improved cash‑flow predictability 
+Faster exception resolution 
+Lower operational effort in shared services 
+Governed AI embedded directly into finance processes 
+How Long Does It Take to Get Started? 
+
+One of the most overlooked advantages of SAP AI Core and AI Launchpad is how fast enterprise AI foundations can be enabled. 
+
+Total setup time: ~15–20 minutes 
+
+Step‑by‑Step: Turn On SAP AI Core 
+
+Time: ~10 minutes 
+
+Go to SAP BTP Cockpit → Sub account → Entitlements 
+Edit entitlements and add SAP AI Core 
+Choose: 
+Standard plan
+Extended plan (required for LLMs) 
+Save 
+Go to Services → Instances and Subscriptions 
+Create a new SAP AI Core instance 
+Select Cloud Foundry space and create 
+AI runtime is now active.
+
+Step‑by‑Step: Turn On SAP AI Launchpad 
+
+Time: ~5–10 minutes 
+
+In Entitlements, add SAP AI Launchpad (Standard) 
+Go to Instances and Subscriptions 
+Create a SAP AI Launchpad subscription 
+Assign role collections such as: 
+genai_manager 
+prompt_manager 
+genai_experimenter 
+Governance cockpit is now ready 
+
+Validation Checklist
+
+After setup, you should be able to: 
+
+Open SAP AI Launchpad 
+See connected AI Core runtimes 
+Access the Generative AI Hub 
+Explore available foundation models 
+Create and manage prompts 
+View usage statistics 
+The Enterprise Bottom Line 
+
+The biggest mistake organisations make is assuming that LLM adoption is a developer problem. 
+
+It is not. 
+
+It is a platform, governance, and operating model decision. 
+
+LLMs generate text. Platforms generate value. 
+
+SAP AI Core and SAP AI Launchpad provide customers with: 
+
+Freedom of model choice 
+Enterprise‑grade security 
+Lifecycle governance 
+Cost visibility 
+Faster path from experiment to production 
+
+
+AI ERP systems like [SAP](https://www.sap.com/index.html) do not rely on a single model. Instead, they use a multi-model strategy that combines public APIs, privately hosted open-source models, and custom models built specifically for enterprise tasks. [1, 2, 3, 4] 
+Through platforms like SAP AI Core and the Generative AI Hub, businesses can access and orchestrate these models from a single interface. [5, 6] 
+## Public LLM APIs (Gemini, GPT, Claude) [7, 8] 
+SAP has partnered with major AI providers to integrate their foundational models directly into the ERP environment via APIs. [9, 10] 
+
+* Google Gemini: Available through GCP Vertex AI integration.
+* Azure OpenAI (GPT-4o): Used for general-purpose language tasks.
+* AWS Bedrock (Claude): Provides high-performance reasoning for complex business logic.
+* Others: Includes models from Mistral AI and Anthropic. [2, 5, 6, 11, 12] 
+
+## Privately Hosted & Open-Source Models [2] 
+For companies requiring higher data sovereignty and privacy, SAP allows hosting open-weight models within a customer's private cloud or SAP GPU infrastructure. [13] 
+
+* Self-Hosted Options: Models like Llama (Meta), Mistral, and Cohere can be deployed privately.
+* Benefits: This ensures that sensitive business data never leaves the governed enterprise environment while still providing the power of modern LLMs. [13, 14, 15, 16, 17] 
+
+## Custom & Purpose-Built Models
+SAP is increasingly developing its own specialized models that are "purpose-built" for the unique language of enterprise software. [1, 3] 
+
+* ABAP LLM: A custom model trained on millions of lines of SAP's proprietary ABAP code to help developers write and debug ERP-specific scripts.
+* SAP RPT-1: A foundational model designed to handle structured business data like financial records and sales orders.
+* Joule Co-pilot: SAP's primary AI assistant, which uses an orchestration layer to pick the best model for a specific task, whether it's answering a HR policy question or generating a supply chain report. [1, 2, 3, 13, 18, 19] 
+
+## Comparison of Deployment Types
+
+| Type [1, 2, 12, 13, 16, 20] | Example | Use Case |
+|---|---|---|
+| Cloud APIs | Gemini, GPT-4o | General content creation, summarization, and rapid prototyping. |
+| Private/Hosted | Llama 2, Mistral | High-security tasks where data privacy is paramount. |
+| Custom/Domain | ABAP LLM, SAP RPT-1 | Writing SAP code or analyzing complex transactional data. |
+
+
+[1] [https://news.sap.com](https://news.sap.com/2025/03/joule-for-developers-ai-powered-capabilities/)
+[2] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/why-sap-ai-core-and-sap-ai-launchpad-are-the-foundation-customers-need/ba-p/14385104)
+[3] [https://community.sap.com](https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/embedding-generative-ai-into-sap-s-4hana-a-holistic-approach-to-intelligent/ba-p/13871541)
+[4] [https://www.elvex.com](https://www.elvex.com/blog/best-llm-for-enterprise-choosing-right-ai-model#:~:text=Here%27s%20an%20insight%20that%20might%20surprise%20you:,for%20different%20tasks%20within%20the%20same%20application.)
+[5] [https://help.sap.com](https://help.sap.com/docs/ai-launchpad/sap-ai-launchpad/generative-ai-hub)
+[6] [https://community.sap.com](https://community.sap.com/t5/artificial-intelligence-blogs-posts/sap-generative-ai-hub-a-practitioner-s-setup-guide/ba-p/14344910)
+[7] [https://www.aimprosoft.com](https://www.aimprosoft.com/blog/private-llm-enterprise-strategy/#:~:text=Emergence%20of%20the%20private%20large%20language%20models:,prompt%20tuning%20possible%29%20Cost%20predictability%20Fixed%20tiers)
+[8] [https://arxiv.org](https://arxiv.org/html/2504.00002v1#:~:text=We%20use%20Wi%2DFi%20to%20access%20the%20Internet%2C,%28gpt%2D4%2Dturbo%2Dpreview%2D1700B%2C%20gpt%2D4o%2Dmini%2D8B%29%2C%20and%20Google%20Gemini%20%28gemini%2D1.5%2Dpro%2D1500B%2C%20gemini%2D2.0%2Dflash%2D40B%29.)
+[9] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/generative-ai-with-sap-part-4-ai-foundation-on-sap-btp/ba-p/13806642)
+[10] [https://sachinartani.com](https://sachinartani.com/blog/getting-started-with-sap-ai#:~:text=SAP%20provides%20direct%20access%20to%20popular%20large,the%20complexity%20of%20model%20training%20or%20infrastructure.)
+[11] [https://docs.cloud.google.com](https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/vertex-ai-for-sap-overview)
+[12] [https://mongoengine.org](https://mongoengine.org/best-llm-apis-for-developers/)
+[13] [https://news.sap.com](https://news.sap.com/2025/06/sap-business-ai-business-value-innovation-partnerships/)
+[14] [https://architecture.learning.sap.com](https://architecture.learning.sap.com/docs/ref-arch/e5eb3b9b1d/9)
+[15] [https://medium.com](https://medium.com/@sambhavgaur_70582/public-vs-private-ai-models-which-llm-is-right-for-your-business-eca9892e26eb)
+[16] [https://aiveda.io](https://aiveda.io/blog/what-is-a-private-llm-and-why-enterprises-need-it)
+[17] [https://medium.com](https://medium.com/@urvvil08/docker-model-runner-run-ai-models-locally-within-your-docker-ecosystem-8af7a8d1182f#:~:text=1.%20Local%20LLM%20Execution%20Running%20LLM%20models,particularly%20important%20for%20sensitive%20or%20proprietary%20information.)
+[18] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/understanding-joule-step-2-how-joule-works/ba-p/14062911)
+[19] [https://www.sap.com](https://www.sap.com/sea/products/artificial-intelligence/joule-for-developers.html)
+[20] [https://discuss.google.dev](https://discuss.google.dev/t/unlock-free-access-to-gemini-2-0-from-sap-applications/182095)
+The average monthly cost for LLM usage via SAP AI Core is highly variable, as SAP uses a consumption-based "AI Units" model. For a standard enterprise deployment, base operational costs often start around €670 per month, but actual API usage costs depend on your specific volume of users and tasks. [1, 2, 3, 4] 
+## Core Pricing Structure
+SAP monetizes AI Core through AI Units, which act as a virtual currency. [1] 
+
+* AI Unit Cost: The list price for 1 AI Unit is €7.
+* Minimum Purchase: Customers typically face a minimum entry point of 100 AI Units per year, costing roughly €700 annually.
+* Expiration: Units are purchased annually and expire if not used within 12 months. [1, 5, 6, 7] 
+
+## Estimated Monthly Usage Tiers
+While actual costs depend on token consumption and task complexity, industry estimates for enterprise-grade LLM API usage typically follow these patterns: [8] 
+
+| Usage Tier [3, 5, 6, 9, 10] | Estimated Monthly Cost | Typical Activity |
+|---|---|---|
+| Minimum Entry | ~€58 / month | Minimum mandatory purchase of 100 AI Units/year. |
+| Standard Setup | ~€670 / month | Includes AI Core, Launchpad, and Cloud Foundry runtime. |
+| Per-User (PUPM) | ~€56 / user / month | Based on 8 AI Units per user for premium features. |
+| Growth/Scale | $300 – $2,000+ / month | High-volume API calls (20k–100k+ requests/day). |
+
+## Example Consumption Calculations
+SAP translates LLM tokens into Capacity Units (CUs) or AI Units. [11] 
+
+* Task-Based: Running a "writing case summary" feature can cost approximately €0.05 per use.
+* Token-Based: For models like GPT-3.5-Turbo, paying approximately €1.04 allows for roughly 1,000 input and 1,000 output tokens.
+* Premium Packages: Some "Joule Premium" packages for Finance or Supply Chain use tiered pricing ranging from 1 to 8 AI Units per user per month. [2, 5, 7, 11, 12] 
+
+For more precise budgeting, SAP provides an [AI Core Cost Calculator](https://ai-core-calculator.cfapps.eu10.hana.ondemand.com/) to estimate needs based on planned token volume. [13, 14] 
+Would you like to calculate an estimate for a specific use case, such as automated invoice processing or a customer support chatbot?
+
+[1] [https://www.sap.com](https://www.sap.com/products/artificial-intelligence/pricing.html)
+[2] [https://www.sap.com](https://www.sap.com/products/artificial-intelligence/pricing.html)
+[3] [https://discovery-center.cloud.sap](https://discovery-center.cloud.sap/missionEstimate/?appId=4403)
+[4] [https://mobisoftinfotech.com](https://mobisoftinfotech.com/resources/blog/ai-development/llm-api-pricing-guide)
+[5] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-pupm-business-ai-what-does-it-cost-to-run-one-ai-feature-one-time/ba-p/14269021)
+[6] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-business-ai-what-does-it-cost/ba-p/13960940)
+[7] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-business-ai-what-does-it-cost/ba-p/13960940)
+[8] [https://help.sap.com](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/metering-and-pricing-for-sap-ai-core)
+[9] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-pupm-business-ai-what-does-it-cost-to-run-one-ai-feature-one-time/ba-p/14269021)
+[10] [https://costgoat.com](https://costgoat.com/compare/llm-api)
+[11] [https://community.sap.com](https://community.sap.com/t5/technology-q-a/metering-of-sap-btp-genai-offerings/qaq-p/13627422)
+[12] [https://www.sap.com](https://www.sap.com/products/artificial-intelligence/pricing.html)
+[13] https://ai-core-calculator.cfapps.eu10.hana.ondemand.com
+[14] https://ai-core-calculator.cfapps.eu10.hana.ondemand.com
+
+
+
+For automated invoice processing and purchase order entry using SAP AI Core, costs are typically calculated per document or block of documents, rather than just raw "AI Units."
+## Estimated Costs: Automated Invoice & Purchase Order Processing
+The primary service for this is SAP Document Information Extraction (DOX), which uses OCR and LLMs to extract data from PDFs and images.
+
+| Item [1, 2, 3] | Cost Model | Estimated Price (approx.) |
+|---|---|---|
+| Base Document Cost | Tiered (per block of 100) | €14 – €20 per 100 documents |
+| Cost Per Document | Calculated | €0.14 – €0.20 per invoice/PO |
+| AI Unit Consumption | Consumption-based | ~0.005 AI Units per record (grounding/indexing) |
+| Manual Savings | Comparison | Manual entry costs $15+ vs. AI automation <$1 |
+
+Note: Prices are estimates based on public SAP discovery center tiers and may vary by region and contract volume. [2, 4] 
+## 1. Cost Breakdown by Volume
+SAP uses a tiered pricing model where the cost per document decreases as your volume increases. [2] 
+
+* Small Volume (< 300 docs/mo): ~€20 per 100 documents (~€0.20 / doc)
+* Medium Volume (300-600 docs/mo): ~€17 per 100 documents (~€0.17 / doc)
+* High Volume (> 600 docs/mo): ~€14 per 100 documents (~€0.14 / doc) [1] 
+
+Premium/GenAI Features:
+For advanced "Generative AI" extraction (handling non-standard fields or complex tables), costs may be higher or consume additional AI Units (roughly 0.005 AI Units per record for grounding). [2, 5] 
+## 2. "Free Tier" & Testing
+
+* Free Tier: SAP offers a free tier for the Document Information Extraction service, allowing you to test with a limited volume of documents before committing to a paid plan.
+* Playground: You can use the SAP RPT-1 playground to test extraction on your own invoices without writing code. [6, 7, 8, 9] 
+
+## 3. Business Value (ROI)
+
+* Speed: Reduces processing time from 10-16 days (manual) to minutes.
+* Accuracy: Increases data accuracy from ~85-95% (OCR only) to ~99% (AI/LLM).
+* Savings: Automating 10,000 invoices/month can save an estimated $840k - $1M annually compared to manual processing costs. [3, 10, 11, 12] 
+
+Recommendation: Start with the Free Tier or a small Proof of Concept (PoC) using the "Premium" edition to validate if the standard extraction covers your specific invoice layouts.
+Would you like to see a step-by-step guide on how to set up a test for your specific invoice format?
+
+[1] [https://discovery-center.cloud.sap](https://discovery-center.cloud.sap/serviceCatalog/sap-document-ai/?tab=service_plan#:~:text=Table_content:%20header:%20%7C%20Ranges%20%7C%20Unit%20Price,Unit%20Price%20per%20Month:%20EUR%2014.00%20%7C&text=Table_content:%20header:%20%7C%20Ranges%20%7C%20Fixed%20Fee,Unit%20Price%20per%20Month:%20EUR%2018.00%20%7C)
+[2] [https://www.sap.com](https://www.sap.com/products/artificial-intelligence/pricing.html)
+[3] [https://www.sifthub.io](https://www.sifthub.io/blog/automated-document-processing-software)
+[4] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-pupm-business-ai-what-does-it-cost-to-run-one-ai-feature-one-time/ba-p/14269021)
+[5] [https://www.sap.com](https://www.sap.com/products/artificial-intelligence/ai-units.html)
+[6] [https://community.sap.com](https://community.sap.com/t5/technology-blog-posts-by-sap/document-information-extraction-free-tier-now-includes-premium-edition/ba-p/13954542#:~:text=We%20are%20thrilled%20to%20announce%20an%20exciting,the%20space%20of%20Large%20Language%20Models%20%28LLMs%29.)
+[7] [https://www.sap.com](https://www.sap.com/products/artificial-intelligence/document-ai.html)
+[8] [https://www.sap.com](https://www.sap.com/products/artificial-intelligence/document-ai.html)
+[9] [https://news.sap.com](https://news.sap.com/2025/01/sap-business-ai-q4-2024-release-highlights/#:~:text=SAP%20Business%20AI%20in%20IT%20and%20Platform,up%20to%2030%20percent*%20faster%20application%20development.)
+[10] [https://www.v7labs.com](https://www.v7labs.com/blog/best-platforms-invoice-automation#:~:text=Why%20Invoice%20Automation%20Fails.%20Invoice%20processing%20is,from%20receipt%20to%20payment%20for%20many%20organisations.)
+[11] [https://www.artsyltech.com](https://www.artsyltech.com/blog/sap-invoice-processing-automation-2025-guide)
+[12] [https://parseur.com](https://parseur.com/blog/ai-invoice-processing-benchmarks)
+
+

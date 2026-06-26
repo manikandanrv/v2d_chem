@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+app/__init__.py
+app/config.py
+app/db.py
+app/main.py
+voice2data_tex_erp.egg-info/PKG-INFO
+voice2data_tex_erp.egg-info/SOURCES.txt
+voice2data_tex_erp.egg-info/dependency_links.txt
+voice2data_tex_erp.egg-info/requires.txt
+voice2data_tex_erp.egg-info/top_level.txt

@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Phase 3f Gantt — overrides on vis-timeline default skin */
+.psm-timeline .vis-item.psm-bar {
+  background-color: #6671ff;
+  border-color: #4a4ef5;
+  color: white;
+  font-weight: 500;
+}
+.psm-timeline .vis-item.psm-bar--locked {
+  background-color: #1f2272;
+  border: 2px solid #f5b94a;
+}
+.psm-timeline .vis-item.psm-bar--late {
+  background-color: #e11d48;
+  border-color: #be123c;
+}
+.psm-timeline .vis-item.psm-bar.vis-selected {
+  outline: 2px solid #f5b94a;
+}
+.psm-timeline .vis-item.psm-bar.psm-bar--dim {
+  opacity: 0.25;
+  filter: grayscale(60%);
+}
+/* Phase 3l.2 — bars on the critical path get a thick rose border so
+   the chain that drives makespan is visible at every zoom level. */
+.psm-timeline .vis-item.psm-bar.psm-bar--cp {
+  box-shadow: inset 0 0 0 2px #e11d48;
+}
+.psm-timeline .vis-item.psm-bar.psm-bar--cp .vis-item-content::after {
+  content: " ▶";
+  color: #fecaca;
+  font-size: 10px;
+  margin-left: 4px;
+}
+.psm-timeline .vis-item.psm-bar .vis-item-content {
+  padding: 2px 8px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}

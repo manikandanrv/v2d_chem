@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-05-17" />
+  <title>V2D-ERP User Manual v1.6</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">V2D-ERP User Manual v1.6</h1>
+<p class="subtitle">Version 1.6 · Modular cloud ERP for textile, fishnet &amp; kitchen enterprises · by Voice2Data</p>
+<p class="date">2026-05-17</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#v2d-erp-user-manual-v1.6">V2D-ERP — User Manual v1.6</a>
+<ul>
+<li><a href="#v2d-suite-map">V2D suite map</a></li>
+<li><a href="#a.-business-type-provisioning-a-tenant-for-its-vertical-phase-mmi-biztype">0A. Business type — provisioning a tenant for its vertical (Phase MMI-BIZTYPE)</a>
+<ul>
+<li><a href="#a.1-setting-it">0A.1 Setting it</a></li>
+<li><a href="#a.2-how-it-flows-through-the-app">0A.2 How it flows through the app</a></li>
+</ul></li>
+<li><a href="#logging-in">1. Logging in</a>
+<ul>
+<li><a href="#v2d-suites-grid-dashboard">1.1 V2D suites grid (Dashboard)</a></li>
+</ul></li>
+<li><a href="#master-data-screens">2. Master-data screens</a>
+<ul>
+<li><a href="#plants">2.1 Plants</a></li>
+<li><a href="#work-centers">2.2 Work centers</a></li>
+<li><a href="#products-and-variants">2.3 Products and variants</a></li>
+<li><a href="#partners-customers-suppliers">2.4 Partners (customers + suppliers)</a></li>
+<li><a href="#routings-visual-step-editor">2.5 Routings (visual step editor)</a></li>
+<li><a href="#boms-phase-b1-b2">2.6 BOMs (Phase B1 + B2)</a></li>
+</ul></li>
+<li><a href="#a.-merchandising-styles-phase-m1">2A. Merchandising · Styles (Phase M1)</a></li>
+<li><a href="#planning">3. Planning</a>
+<ul>
+<li><a href="#pcm-heatmap-lifted-above-the-fold">3.1 PCM heatmap (lifted above-the-fold)</a></li>
+<li><a href="#psm-timeline-machine-level-gantt">3.2 PSM timeline (machine-level Gantt)</a></li>
+<li><a href="#critical-path-overlay">3.3 Critical-path overlay</a></li>
+<li><a href="#step-row-gantt-mode">3.4 Step-row Gantt mode</a></li>
+</ul></li>
+<li><a href="#production">4. Production</a>
+<ul>
+<li><a href="#creating-a-new-mo-phase-3n">4.1 Creating a new MO (Phase 3n)</a></li>
+<li><a href="#releasing-the-mo">4.1.1 Releasing the MO</a></li>
+<li><a href="#issuing-material">4.2 Issuing material</a></li>
+<li><a href="#declaring-an-output">4.3 Declaring an output</a></li>
+<li><a href="#completing-an-operation">4.4 Completing an operation</a></li>
+<li><a href="#route-critical-path-drawer">4.5 Route critical path drawer</a></li>
+<li><a href="#material-flow-drawer-sankey-ux-rewrite-2026-05-07">4.6 Material flow drawer (sankey · UX rewrite 2026-05-07)</a></li>
+<li><a href="#lot-lineage-drawer">4.7 Lot lineage drawer</a></li>
+<li><a href="#subcontracting-sc1-sc2-backend-web-pending">4.8 Subcontracting (SC1 + SC2 — backend, web pending)</a></li>
+</ul></li>
+<li><a href="#quality">5. Quality</a>
+<ul>
+<li><a href="#qc-plans">5.1 QC plans</a></li>
+<li><a href="#inspections">5.2 Inspections</a></li>
+<li><a href="#non-conformances-capa">5.3 Non-conformances + CAPA</a></li>
+<li><a href="#certificates">5.4 Certificates</a></li>
+</ul></li>
+<li><a href="#analytics-phase-3m-new">6. Analytics (Phase 3m, NEW)</a></li>
+<li><a href="#finance-ar-accounts-receivable-phase-4b">6.5 Finance — AR (Accounts Receivable, Phase 4b)</a>
+<ul>
+<li><a href="#posting-workflow">Posting workflow</a></li>
+<li><a href="#voice-capture-ai-first">Voice capture (AI-first)</a></li>
+<li><a href="#late-payment-risk">Late-payment risk</a></li>
+</ul></li>
+<li><a href="#finance-ap-accounts-payable-phase-4c">6.6 Finance — AP (Accounts Payable, Phase 4c)</a>
+<ul>
+<li><a href="#way-match">3-way match</a></li>
+<li><a href="#ocr-upload-phase-4c-stub">OCR upload (Phase 4c stub)</a></li>
+<li><a href="#cash-out-forecast">Cash-out forecast</a></li>
+<li><a href="#voice-ap">Voice (AP)</a></li>
+</ul></li>
+<li><a href="#finance-gl-general-ledger-phase-4d">6.7 Finance — GL (General Ledger, Phase 4d)</a>
+<ul>
+<li><a href="#trial-balance">Trial balance</a></li>
+<li><a href="#posting-periods-continuous-close">Posting periods (continuous close)</a></li>
+<li><a href="#allocations-driver-based">Allocations (driver-based)</a></li>
+</ul></li>
+<li><a href="#sales-order-entry-phase-5a.1">6.8 Sales — Order entry (Phase 5a.1)</a>
+<ul>
+<li><a href="#adding-a-line-auto-pricing">Adding a line (auto-pricing)</a></li>
+</ul></li>
+<li><a href="#sales-price-lists-phase-5a.2">6.9 Sales — Price lists (Phase 5a.2)</a>
+<ul>
+<li><a href="#post-salesresolve-price-debugging-the-engine"><code>POST /sales/resolve-price</code> — debugging the engine</a></li>
+</ul></li>
+<li><a href="#sales-credit-limit-enforcement-phase-5a.3">6.10 Sales — Credit-limit enforcement (Phase 5a.3)</a>
+<ul>
+<li><a href="#confirming-an-so">Confirming an SO</a></li>
+</ul></li>
+<li><a href="#inventory-phase-7-new">7. Inventory (Phase 7, NEW)</a>
+<ul>
+<li><a href="#post-movement-admin-shortcut">Post movement (admin shortcut)</a></li>
+<li><a href="#endpoints-still-available-for-scripted-flows">Endpoints (still available for scripted flows)</a></li>
+</ul></li>
+<li><a href="#a.-receiving-gate-entry-grn-qa-approve-phase-mmi-grn-new-in-v1.5">7A. Receiving · Gate Entry → GRN → QA approve (Phase MMI-GRN, NEW in v1.5)</a>
+<ul>
+<li><a href="#a.1-gate-entries-the-security-gate-arrival-log">7A.1 Gate entries — the security-gate arrival log</a></li>
+<li><a href="#a.2-goods-receipt-grn-direct-or-po-bound">7A.2 Goods Receipt (GRN) — direct or PO-bound</a></li>
+<li><a href="#a.3-per-line-qa-approve-where-inventory-actually-opens">7A.3 Per-line QA approve — where inventory actually opens</a></li>
+<li><a href="#a.4-worked-example-curl">7A.4 Worked example (curl)</a></li>
+<li><a href="#a.5-endpoints">7A.5 Endpoints</a></li>
+<li><a href="#a.6-permissions-iam-verbs">7A.6 Permissions (IAM verbs)</a></li>
+</ul></li>
+<li><a href="#devices-shop-floor-mes">8. Devices (shop-floor MES)</a></li>
+<li><a href="#end-to-end-order-to-cash-walkthrough">9. End-to-end Order-to-Cash walkthrough</a>
+<ul>
+<li><a href="#step-1-master-data-is-in-place">Step 1 — Master data is in place</a></li>
+<li><a href="#step-2-customer-places-a-sales-order-phase-5a.1">Step 2 — Customer places a Sales Order (Phase 5a.1)</a></li>
+<li><a href="#step-3-planner-runs-mrp">Step 3 — Planner runs MRP</a></li>
+<li><a href="#step-4-planner-firms-the-plans">Step 4 — Planner firms the plans</a></li>
+<li><a href="#step-5-supervisor-creates-the-mo">Step 5 — Supervisor creates the MO</a></li>
+<li><a href="#step-6-release-the-mo">Step 6 — Release the MO</a></li>
+<li><a href="#step-7-shop-floor-captures">Step 7 — Shop floor captures</a></li>
+<li><a href="#step-8-quality-inspection">Step 8 — Quality inspection</a></li>
+<li><a href="#step-9-output-is-declared">Step 9 — Output is declared</a></li>
+<li><a href="#step-10-ship">Step 10 — Ship</a></li>
+<li><a href="#step-11-analytics-etl">Step 11 — Analytics ETL</a></li>
+<li><a href="#step-12-cash-phase-4b4c4d-shipped">Step 12 — Cash (Phase 4b/4c/4d — shipped)</a></li>
+</ul></li>
+<li><a href="#v2d-aid-loom-state-qa-4-point-grading">10. V2D-AID — Loom-state QA (4-point grading)</a>
+<ul>
+<li><a href="#the-4-point-rule">10.1 The 4-point rule</a></li>
+<li><a href="#grade-thresholds">10.2 Grade thresholds</a></li>
+<li><a href="#operator-flow">10.3 Operator flow</a></li>
+<li><a href="#grade-flows-downstream-ls5">10.4 Grade flows downstream (LS5)</a></li>
+<li><a href="#endpoint-summary">10.5 Endpoint summary</a></li>
+</ul></li>
+<li><a href="#appendix-a-screen-endpoint-map">Appendix A — Screen ↔︎ endpoint map</a></li>
+<li><a href="#appendix-b-known-gaps-in-v1.5">Appendix B — Known gaps in v1.5</a></li>
+<li><a href="#appendix-c-api-versioning-suite-prefixed-paths-r3">Appendix C — API versioning &amp; suite-prefixed paths (R3)</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="v2d-erp-user-manual-v1.6">V2D-ERP — User Manual v1.6</h1>
+<p>V2D-ERP is sold as an integrated suite or as à-la-carte product lines, and now serves <strong>multiple enterprise verticals</strong> — textile manufacturing, fishnet/twine manufacturing, and kitchen operations (restaurants, hostels, canteens). This manual walks an operator through the existing web console — master data, merchandising, multi-level BOM, planning, production, quality, analytics, sales/pricing, and an end-to-end <strong>Order to Cash</strong> flow tying it all together.</p>
+<h2 id="v2d-suite-map">V2D suite map</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Name</th>
+<th>Coverage in this manual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>V2D-PPQ</strong></td>
+<td>Production Planning &amp; Quality</td>
+<td>Production board · Planning · Quality · BOMs · Routings · Work centres · Plants</td>
+</tr>
+<tr class="even">
+<td><strong>V2D-MMI</strong></td>
+<td>Materials Management &amp; Inventory</td>
+<td>Inventory · Partners (suppliers) · Lots &amp; traceability</td>
+</tr>
+<tr class="odd">
+<td><strong>V2D-ANC</strong></td>
+<td>Accounting &amp; Controls</td>
+<td>Finance · AR · AP · GL · Trial balance</td>
+</tr>
+<tr class="even">
+<td><strong>V2D-SNM</strong></td>
+<td>Sales &amp; Merchandising</td>
+<td>Sales orders · Styles · Price lists · Customers</td>
+</tr>
+<tr class="odd">
+<td><strong>V2D-AAI</strong></td>
+<td>Analytics &amp; AI</td>
+<td>Dashboards · Drill-downs · Voice capture</td>
+</tr>
+<tr class="even">
+<td><strong>V2D-HRM</strong></td>
+<td>Human Resource Management</td>
+<td>(Backend only — UI roadmap)</td>
+</tr>
+<tr class="odd">
+<td><strong>V2D-AID</strong></td>
+<td>AI Defect Management</td>
+<td>Loom-state QA (4-point system) — <code>/aid/loom-state</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>What’s new in v1.6</strong> (since v1.5, 2026-05-17):</p>
+<ul>
+<li><strong>Phase MMI-BIZTYPE — business/enterprise-type verticalization</strong> (Section 0A). A tenant is now provisioned for one or more <em>business types</em> — <strong>Textile Manufacturing</strong>, <strong>Fishnet / Twine Manufacturing</strong>, <strong>Kitchen (Restaurant / Hostel / Canteen)</strong> — selected at tenant creation (platform console or <code>bootstrap</code>). The choice is stored on <code>tenant.settings["business_types"]</code> (mirroring the licensing precedent — no tenant-table migration).</li>
+<li><strong>Per-vertical item-category seed</strong> — a fresh tenant is seeded only the item categories relevant to its verticals, plus an always-on <strong>common</strong> bucket (General Consumables, Spare Parts, Office Supplies). A textile tenant gets Yarn / Greige / Dyed Fabric / Garment / Trims / Dyes &amp; Chemicals / Packing; fishnet gets Twine / Netting / Rope / Resin / Finished Net; kitchen gets Ingredients / Produce / Dairy / Meat &amp; Seafood / Dry Goods / Beverages / Prepared Dish / Consumables. An enterprise can span <strong>multiple</strong> verticals — the categories are the union.</li>
+<li><strong>Verticalized catalog enums</strong> — <code>product_type</code> gained <code>TWINE / NETTING / ROPE</code> (fishnet) and <code>INGREDIENT / DISH /   BEVERAGE</code> (kitchen); <code>recipe_kind</code> gained <code>COOKING</code>. All legacy textile values are retained.</li>
+<li><strong>Domain-derived from the item category</strong> — a product’s business domain is its linked <code>category.industry_domain</code> (<code>Product.category_id</code>, new). Lists expose a <code>?domain=</code> filter (<code>/master/products?domain=textile,fishnet</code>); the Items page defaults the filter to the tenant’s verticals. <strong>Enforcement is seed-and-tag, not a hard block</strong> — an operator can still create an off-domain row by hand if a genuine cross-vertical need arises; the value is in the <em>defaults</em> and <em>filters</em>, not a wall.</li>
+<li><code>POST /auth/token</code> now returns <code>business_types</code>; <code>GET /master/business-types</code> is the catalog endpoint that drives the pickers.</li>
+</ul>
+<p><strong>Carried forward from v1.5</strong> (2026-05-17):</p>
+<ul>
+<li><strong>Phase MMI-GRN — Gate Entry → Goods Receipt → per-line QA approve</strong> (Section 7A). Receiving is now a first-class workflow on top of the existing <code>purchase.grn</code> table — no parallel tables, no duplicate masters. New <code>purchase.gate_entry</code> keeps the security-gate arrival log; <code>purchase.grn.purchase_order_id</code> is now optional so direct GRNs (courier samples, free issues) are representable; every <code>purchase.grn_line</code> carries its own <code>item_status</code> (PENDING → ACCEPTED / REJECTED). The per-line <strong>QA approve</strong> modal mints a Lot, books one HandlingUnit per package (CONE / ROLL / BAG / …), optional QR codes register in the MMI-H <code>qr_label</code> table, and one <code>inventory_txn(RECEIPT)</code> is posted via <code>inv_service.post_movement</code> so the FIFO valuation layer (MMI-F) opens at the operator’s <code>unit_cost</code> automatically. When every line is terminal, the GRN flips to <strong>POSTED</strong>, the linked PO advances to <strong>RECEIVING</strong>, and the gate entry closes — all in one transaction.</li>
+<li><strong>New sidebar entries</strong> — <code>/inventory/gate-entries</code> and <code>/inventory/goods-receipts</code> live under V2D-MMI alongside Purchase Orders, between PO and MR. The legacy “post entire GRN” call (<code>POST /grns/{id}/post</code>) is kept for scripted flows but is <strong>no longer the recommended path</strong> — it bypasses FIFO valuation.</li>
+<li><strong>IAM verbs</strong> — <code>purchasing:gate-entry.{read,list,create,update,   delete,export,acknowledge,close,cancel}</code> and <code>purchasing:grn.qa-approve</code>.</li>
+</ul>
+<p><strong>Carried forward from v1.4</strong> (2026-05-10):</p>
+<ul>
+<li><strong>V2D-AID Loom-state QA web UI</strong> (<code>/aid/loom-state</code> · LS4) — bespoke per-roll inspection page: roll list with grade/status filters, defect-type dropdown, <strong>live <code>= N pt</code> chip</strong> computed by the same 4-point rule the backend uses, defect log table, <strong>live grade preview</strong> before finalize. AID is now an <strong>active</strong> product line (sidebar shows it alongside PPQ/MMI/ANC/SNM/AAI; HRM remains “Coming soon”).</li>
+<li><strong>Lot grade flows downstream</strong> (LS5) — <code>inventory.lot.attributes.loom_state_grade</code> is surfaced as the top-level field <code>loom_state_grade</code> on every <code>LotOut</code> row; the Inventory Lots tab gains a <strong>Grade column</strong> + grade filter (any / A / B / C / REJECT). New endpoint <code>GET /inventory/lots-by-grade?grade=A</code> (or <code>?only_unrejected=true</code>) for the cut-order picker.</li>
+<li><strong>Ship-time guard against REJECT lots</strong> — <code>POST /sales/shipments/{id}/ship</code> now returns a structured <strong>409 <code>shipment.rejected_lot</code></strong> envelope (with the offending lot codes) when any line points at a REJECT-grade lot. Pass <code>?allow_reject_lots=true</code> to override (e.g. shipping rejected stock back to the vendor or to scrap).</li>
+</ul>
+<p><strong>Carried forward from v1.3</strong> (2026-05-10):</p>
+<ul>
+<li><strong>V2D rebrand</strong> (R0 + R1) — product is <strong>V2D-ERP</strong> with seven modular suites; sidebar groups every page under its owning suite; Dashboard shows a 7-tile <strong>V2D suites</strong> grid.</li>
+<li><strong>Subcontracting · costing &amp; QC-on-return</strong> (Section 4.8 · SC1 + SC2) — auto-drafted AP vendor invoices on close + auto-spawned INCOMING <code>InspectionLot</code> on full return.</li>
+<li><strong>Suite-prefixed API aliases</strong> (R3) — every <code>/api/v1/&lt;module&gt;/...</code> is <strong>also</strong> reachable at <code>/api/v1/&lt;suite&gt;/&lt;module&gt;/...</code>.</li>
+<li><strong>Per-suite licensing gate</strong> (R5) — <code>tenant.settings.licensed_suites</code> enforces the SKU at request time.</li>
+</ul>
+<p><strong>Carried forward from v1.2</strong> (2026-05-04):</p>
+<ul>
+<li><strong>Sales</strong> (<code>/sales</code>) — sales-order list + auto-pricing line modal (Phase 5a.1).</li>
+<li><strong>Price lists</strong> (<code>/sales/price-lists</code>) — tenant-default + customer-specific lists with qty tiers and discount overrides (Phase 5a.2).</li>
+<li><strong>Credit-limit enforcement at SO confirm</strong> — structured 409 with exposure breakdown + supervisor override toggle (Phase 5a.3).</li>
+<li><strong>BOM master page</strong> (<code>/masters/boms</code>) with <strong>multi-level explode drawer</strong> (Phase B1 + B2) — recursive tree-view of components down to depth N.</li>
+<li><strong>Merchandising / Styles</strong> (<code>/merchandising/styles</code>) — size-matrix axis editor + SKU explode (Phase M1).</li>
+<li><strong>Inventory</strong> (<code>/inventory</code>) — balances pivot · lots tab (with quarantine flag + lineage link) · locations · post-movement modal (Phase 7).</li>
+<li><strong>Material-flow sankey UX rewrite</strong> — synthetic step→step transition edges propagate chain weight, hover highlight + dimmed-others, custom HTML tooltip, edge-summary footer.</li>
+</ul>
+</blockquote>
+<p>The screenshots in this manual were captured against the demo tenant seeded by <code>scripts/seed_demo.py</code> (tenant <code>DEMO</code>, user <code>admin@demo.local</code>, password <code>demo-admin-pass</code>).</p>
+<hr />
+<h2 id="a.-business-type-provisioning-a-tenant-for-its-vertical-phase-mmi-biztype">0A. Business type — provisioning a tenant for its vertical (Phase MMI-BIZTYPE)</h2>
+<p>V2D-ERP runs three enterprise verticals off one codebase. The <em>business type</em> is chosen <strong>once, at tenant creation</strong>, and shapes the master data the tenant starts with.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Business type</th>
+<th>Code</th>
+<th>Seeded item categories (+ always <strong>common</strong>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Textile Manufacturing</td>
+<td><code>textile</code></td>
+<td>Yarn · Greige Fabric · Dyed/Finished Fabric · Garment · Trims &amp; Accessories · Dyes &amp; Chemicals · Packing</td>
+</tr>
+<tr class="even">
+<td>Fishnet / Twine Manufacturing</td>
+<td><code>fishnet</code></td>
+<td>Twine &amp; Yarn · Netting · Rope &amp; Cordage · HDPE/Nylon Resin · Finished Net · Packing</td>
+</tr>
+<tr class="odd">
+<td>Kitchen (Restaurant / Hostel / Canteen)</td>
+<td><code>kitchen</code></td>
+<td>Raw Ingredients · Fresh Produce · Dairy &amp; Eggs · Meat &amp; Seafood · Dry Goods · Beverages · Prepared Dish · Kitchen Consumables</td>
+</tr>
+<tr class="even">
+<td><em>(always)</em></td>
+<td><code>common</code></td>
+<td>General Consumables · Spare Parts · Office Supplies</td>
+</tr>
+</tbody>
+</table>
+<p><strong>An enterprise can span multiple types.</strong> Selecting <em>Textile</em> + <em>Kitchen</em> (a mill with an in-house canteen) seeds the union of both category sets plus <code>common</code>. Leaving the selection empty is <strong>open mode</strong> — no vertical categories are pre-seeded and every domain is visible in lists (this is exactly the pre-v1.6 behaviour, so existing tenants are unaffected).</p>
+<h3 id="a.1-setting-it">0A.1 Setting it</h3>
+<ul>
+<li><strong>Platform console</strong> — <code>/platform/tenants</code> → <strong>+ New tenant</strong> shows a <em>Business type(s)</em> multi-select. The tenant drawer has a <em>Business type(s)</em> section to add a vertical later (adding seeds the new categories immediately; removing only stops <em>future</em> seeding — existing rows are never deleted, so live data is safe).</li>
+<li><strong>CLI</strong> — <code>python -m scripts.bootstrap --code ACME --name "Acme"   --business-types textile,kitchen</code>.</li>
+<li><strong>API</strong> — <code>POST /api/v1/platform/tenants</code> with <code>{"code","name","business_types":["fishnet"]}</code>.</li>
+</ul>
+<h3 id="a.2-how-it-flows-through-the-app">0A.2 How it flows through the app</h3>
+<ul>
+<li>A product’s domain is <strong>derived from its linked item category</strong> (<code>Product.category_id</code> → <code>item_category.industry_domain</code>). A product with no category counts as <code>common</code> so nothing ever disappears.</li>
+<li><code>POST /auth/token</code> returns the tenant’s <code>business_types</code>; the web stores them and the <strong>Items</strong> page (<code>/masters/products</code>) defaults its <em>Business domain</em> filter to “My verticals”. The operator can switch to <em>All domains</em> or a single domain at any time.</li>
+<li>List endpoints accept <code>?domain=</code> (comma-separated), e.g. <code>GET /api/v1/master/products?domain=textile,fishnet</code>.</li>
+<li><code>GET /api/v1/master/business-types</code> returns the selectable catalog + the current tenant’s selection (used by the pickers).</li>
+</ul>
+<blockquote>
+<p><strong>Design note — seed &amp; tag, not a hard gate.</strong> The selection drives <em>what you’re given</em> and <em>what’s filtered by default</em>; it does <strong>not</strong> reject an off-domain create. A textile tenant that genuinely needs a one-off kitchen item can still add it (and tag it to a kitchen category). This keeps multi-vertical and edge-case enterprises unblocked while keeping the 99% path clean.</p>
+</blockquote>
+<hr />
+<h2 id="logging-in">1. Logging in</h2>
+<p>Open the web console at <a href="http://localhost:5173" class="uri">http://localhost:5173</a>. The login page asks for <strong>tenant code</strong>, <strong>email</strong>, and <strong>password</strong>. The first request returns a JWT that is stored in <code>sessionStorage</code>; every subsequent request is sent with <code>Authorization: Bearer …</code>.</p>
+<figure>
+<img src="screenshots/01-login.png" alt="Login page" /><figcaption aria-hidden="true">Login page</figcaption>
+</figure>
+<p>Once authenticated, the <strong>AppShell</strong> wraps the page with a top-bar navigation. From v1.3 the navigation is <strong>grouped by V2D suite</strong>; each menu carries a <code>PPQ</code> / <code>MMI</code> / <code>ANC</code> / <code>SNM</code> / <code>AAI</code> chip so the integrator and operator can see at a glance which product line a given page belongs to.</p>
+<ul>
+<li><strong>Dashboard</strong> (<code>/</code>) — landing tiles + V2D suites grid (described below).</li>
+<li><strong>Devices</strong> — shop-floor device fleet (enrollment, attestation).</li>
+<li><strong>PPQ</strong> menu — Production · Planning · Quality · BOMs · Routings · Work centres · Plants · Products.</li>
+<li><strong>MMI</strong> menu — Inventory · Partners (suppliers).</li>
+<li><strong>ANC</strong> menu — Finance.</li>
+<li><strong>SNM</strong> menu — Sales · Styles · Price lists.</li>
+<li><strong>AAI</strong> menu — Analytics.</li>
+<li><strong>HRM</strong> + <strong>AID</strong> chips — disabled “Coming soon” placeholders.</li>
+</ul>
+<figure>
+<img src="screenshots/02-shell.png" alt="App shell — suite-grouped sidebar" /><figcaption aria-hidden="true">App shell — suite-grouped sidebar</figcaption>
+</figure>
+<h3 id="v2d-suites-grid-dashboard">1.1 V2D suites grid (Dashboard)</h3>
+<p>The Dashboard’s lower half adds a 7-tile grid — one tile per V2D suite — so a buyer or admin can see what’s licensed and active. Each active tile carries the suite’s SKU code (e.g. <code>V2D-PPQ</code>), the short display name, and a one-line summary; clicking the tile lands on the suite’s primary surface. Inactive suites (HRM, AID) render as greyed dashed cards with a “Coming soon” tag.</p>
+<figure>
+<img src="screenshots/02a-dashboard-suites.png" alt="Dashboard with V2D suite tiles" /><figcaption aria-hidden="true">Dashboard with V2D suite tiles</figcaption>
+</figure>
+<hr />
+<h2 id="master-data-screens">2. Master-data screens</h2>
+<p>Master data is seeded by <code>scripts/seed_demo.py</code>; in normal operation admins maintain it through the master screens.</p>
+<h3 id="plants">2.1 Plants</h3>
+<p><code>/masters/plants</code>. Lists the legal entities, plants, and warehouses configured for the tenant.</p>
+<figure>
+<img src="screenshots/10-plants.png" alt="Plants" /><figcaption aria-hidden="true">Plants</figcaption>
+</figure>
+<h3 id="work-centers">2.2 Work centers</h3>
+<p><code>/masters/work-centers</code>. One row per machine cluster, each carrying a <strong>process family</strong> (KNIT / DYE / WEAVE / CUT / SEW / PACK …). Process family is the key the planning module uses to route an operation to a machine; HR uses it for skill matrices.</p>
+<figure>
+<img src="screenshots/11-work-centers.png" alt="Work centers" /><figcaption aria-hidden="true">Work centers</figcaption>
+</figure>
+<h3 id="products-and-variants">2.3 Products and variants</h3>
+<p><code>/masters/products</code>. A product is the catalogue entry (style); a <strong>product variant</strong> is the SKU after the size/colour matrix is applied. Most of the rest of the system links to <strong>product variants</strong>, not products.</p>
+<figure>
+<img src="screenshots/12-products.png" alt="Products" /><figcaption aria-hidden="true">Products</figcaption>
+</figure>
+<h3 id="partners-customers-suppliers">2.4 Partners (customers + suppliers)</h3>
+<p><code>/masters/partners</code>. Two tabs in one page; the same page reuses the generic CRUD form pattern that ships with the shell.</p>
+<figure>
+<img src="screenshots/13-partners.png" alt="Partners" /><figcaption aria-hidden="true">Partners</figcaption>
+</figure>
+<h3 id="routings-visual-step-editor">2.5 Routings (visual step editor)</h3>
+<p><code>/masters/routings</code>. Two-pane layout: routing list on the left, step editor on the right. The step editor lets you reorder operations, bind each step to a work center, set <code>setup_minutes</code> and <code>run_minutes_per_uom</code>, and (Phase 2b) optionally link a master <strong>recipe</strong>.</p>
+<p>The routing-template library on the same page lets you spin up a new routing from a Datatex-style template (<strong>KNIT-DYE-CUT-SEW-PACK</strong>, <strong>WEAVE-FINISH-CUT-SEW</strong>, etc.).</p>
+<figure>
+<img src="screenshots/14-routings.png" alt="Routings — visual editor" /><figcaption aria-hidden="true">Routings — visual editor</figcaption>
+</figure>
+<blockquote>
+<p><strong>Tip.</strong> A product variant should have at most one <strong>default</strong> routing and one <strong>default</strong> BOM. The production-order service uses <code>master_service.resolve_routing</code> and <code>resolve_bom</code> to pick the defaults when an MO is created without explicit IDs.</p>
+</blockquote>
+<h3 id="boms-phase-b1-b2">2.6 BOMs (Phase B1 + B2)</h3>
+<p><code>/masters/boms</code>. Two-pane layout: BOM list on the left, detail + lines on the right. The detail pane shows header fields (code, output_qty, default flag, status) and an editable line table (component variant, qty, UoM, scrap %, optional <code>operation_sequence</code> to pin the line to a routing step).</p>
+<figure>
+<img src="screenshots/15-bom-list.png" alt="BOM list" /><figcaption aria-hidden="true">BOM list</figcaption>
+</figure>
+<figure>
+<img src="screenshots/15a-bom-detail.png" alt="BOM detail · lines" /><figcaption aria-hidden="true">BOM detail · lines</figcaption>
+</figure>
+<h4 id="multi-level-explode-phase-b2">Multi-level explode (Phase B2)</h4>
+<p>Click <strong>Multi-level explode</strong> in the BOM header. The drawer asks for a target qty + max depth and recursively walks the BOM tree:</p>
+<ul>
+<li>Each line’s <code>qty_extended</code> = <code>qty × yield_factor × (1 + scrap_pct/100)</code>.</li>
+<li>If a line’s component has its own default BOM, the engine recurses one level deeper (up to the requested max-depth).</li>
+<li>Cycles are detected and rejected with a clear error.</li>
+</ul>
+<p>The drawer renders a tree with collapsible nodes per depth level, running totals per-row, and a flat “leaves only” toggle (useful for purchase planners who only care about the procurement side of the explosion).</p>
+<figure>
+<img src="screenshots/15b-bom-explode.png" alt="BOM multi-level explode drawer" /><figcaption aria-hidden="true">BOM multi-level explode drawer</figcaption>
+</figure>
+<blockquote>
+<p><strong>Demo data.</strong> The seed creates <code>BOM-G-01</code> (1 garment = 1.4 m of fabric F-01) <strong>and</strong> <code>BOM-F-01</code> (1 m fabric = 0.18 kg yarn Y-01), so exploding <code>BOM-G-01</code> for 100 PCS yields a 3-level tree: garment → fabric → yarn.</p>
+</blockquote>
+<hr />
+<h2 id="a.-merchandising-styles-phase-m1">2A. Merchandising · Styles (Phase M1)</h2>
+<p><code>/merchandising/styles</code>. Two-pane layout. The left pane lists every style with its number, brand, season, fit, and lifecycle pill. The right pane has three tabs:</p>
+<ol type="1">
+<li><strong>Header</strong> — style attributes (garment_type / fabric_type / gender / fit / brand / season / customer_id / lifecycle / base_uom_code).</li>
+<li><strong>Matrix</strong> — the size/colour axis editor: one column per axis (COLOR / SIZE / FIT / LENGTH / CUSTOM), rows are values. Add / re-order / deactivate values; the <strong>Explode</strong> button cross-joins the active values into <code>StyleSku</code> rows + auto-creates a <code>ProductVariant</code> per SKU.</li>
+<li><strong>SKUs</strong> — the table of exploded variants.</li>
+</ol>
+<figure>
+<img src="screenshots/16-styles.png" alt="Styles list" /><figcaption aria-hidden="true">Styles list</figcaption>
+</figure>
+<figure>
+<img src="screenshots/16a-styles-matrix.png" alt="Styles · matrix" /><figcaption aria-hidden="true">Styles · matrix</figcaption>
+</figure>
+<blockquote>
+<p><strong>Why this matters.</strong> Garment ERPs spend most of their lives in the matrix view. A SAP-style “configurable material” mental model is overkill for textiles — the fabric/colour/size/fit cross-product is always known up-front, so we materialise SKU rows the moment the matrix is exploded and link MOs / SOs / inventory at the variant level (not the parent style).</p>
+</blockquote>
+<hr />
+<h2 id="planning">3. Planning</h2>
+<p><code>/planning</code>. Two top-level surfaces stacked vertically:</p>
+<h3 id="pcm-heatmap-lifted-above-the-fold">3.1 PCM heatmap (lifted above-the-fold)</h3>
+<p>The Production Capacity Model heatmap shows planned-load vs. capacity buckets per process family, per day. Red cells are over-capacity, amber are tight, green are healthy. Click a cell to drill into the underlying jobs.</p>
+<figure>
+<img src="screenshots/20-planning-pcm.png" alt="PCM heatmap" /><figcaption aria-hidden="true">PCM heatmap</figcaption>
+</figure>
+<h3 id="psm-timeline-machine-level-gantt">3.2 PSM timeline (machine-level Gantt)</h3>
+<p>The Production Scheduling Model assigns individual jobs to machines. The vis-timeline component shows machine rows and time blocks; drag a block to reassign / reschedule. Multi-select via shift-click for bulk moves; toolbar buttons run <strong>Run MRP</strong>, <strong>Replan</strong>, <strong>Compare scenarios</strong>, and <strong>Narrate</strong> (LLM-generated summary of what changed).</p>
+<figure>
+<img src="screenshots/21-planning-psm.png" alt="PSM timeline" /><figcaption aria-hidden="true">PSM timeline</figcaption>
+</figure>
+<h3 id="critical-path-overlay">3.3 Critical-path overlay</h3>
+<p>Toggle the <em>CP overlay</em> on the PSM timeline. Highlighted jobs sit on the critical path of their MO; if any of them slip, the MO’s planned end-date slips with it.</p>
+<figure>
+<img src="screenshots/22-planning-cp.png" alt="Critical path overlay" /><figcaption aria-hidden="true">Critical path overlay</figcaption>
+</figure>
+<h3 id="step-row-gantt-mode">3.4 Step-row Gantt mode</h3>
+<p>Switch from “by machine” to “by step row” for a process-family-aggregated view. Useful for planners who care about throughput per family rather than per machine.</p>
+<figure>
+<img src="screenshots/23-planning-steprow.png" alt="Step-row Gantt" /><figcaption aria-hidden="true">Step-row Gantt</figcaption>
+</figure>
+<blockquote>
+<p><strong>Where MRP runs.</strong> <code>POST /api/v1/planning/replan</code> is the entry point. The web <em>Replan</em> button calls it. The service collects demand from six sources (sales orders, forecast, customer schedule, inquiries, quotes, manual) and emits <strong>PROPOSED MaterialPlan</strong> rows. Use the <em>Firm plans</em> action to promote them into <code>production.production_demand</code> (NEW) and <code>purchase.requisition</code> (DRAFT).</p>
+</blockquote>
+<hr />
+<h2 id="production">4. Production</h2>
+<p><code>/production</code>. Master-detail layout. The left pane is the MO list; the right pane shows the selected MO with its operations and three sub-tabs:</p>
+<ol type="1">
+<li><strong>Operations</strong> — every routing step with its status pill.</li>
+<li><strong>Material issues</strong> — what’s been consumed.</li>
+<li><strong>Outputs</strong> — what’s been declared.</li>
+<li><strong>Subcontract</strong> — dispatched / returned bundles.</li>
+</ol>
+<figure>
+<img src="screenshots/30-production-board.png" alt="Production board" /><figcaption aria-hidden="true">Production board</figcaption>
+</figure>
+<h3 id="creating-a-new-mo-phase-3n">4.1 Creating a new MO (Phase 3n)</h3>
+<p>Click the <strong>+ New MO</strong> button in the production-board header. The modal asks for:</p>
+<ul>
+<li><strong>Number</strong> — pre-suggested as <code>MO-YYYYMMDD-XXX</code> (3-char random suffix); accept or override.</li>
+<li><strong>Product variant</strong> — dropdown of every product variant.</li>
+<li><strong>Qty planned</strong> + <strong>UoM</strong> — UoM defaults to the variant’s <code>base_uom_id</code> once the variant is picked.</li>
+<li><strong>Plant</strong> <em>(optional)</em> — only relevant when the variant is produced in more than one plant.</li>
+<li><strong>Planned start / end</strong> <em>(optional)</em> — supply both so the route critical-path drawer can compute slack.</li>
+</ul>
+<figure>
+<img src="screenshots/30a-prod-create-mo.png" alt="Production · Create MO modal" /><figcaption aria-hidden="true">Production · Create MO modal</figcaption>
+</figure>
+<p>On submit (<code>POST /production/orders</code>) the service:</p>
+<ol type="1">
+<li>Resolves the variant’s default BOM and routing (via <code>master.service.resolve_bom</code> / <code>resolve_routing</code>).</li>
+<li>Creates the MO in <code>DRAFT</code> status and stamps <code>bom_id</code> on it.</li>
+<li><strong>Explodes the routing</strong> into one <code>ProductionOperation</code> per <code>RoutingOperation</code> (preserves <code>sequence</code>, <code>work_center_id</code>, <code>qty_planned</code>, <code>qc_required</code>). Operations land as PLANNED.</li>
+</ol>
+<p>The BOM itself is <strong>not</strong> exploded into pre-emitted issues — issues land via <code>POST /production/material-issues</code> once material is actually drawn from a stockroom (Section 4.2).</p>
+<h3 id="releasing-the-mo">4.1.1 Releasing the MO</h3>
+<p>A new MO starts in <code>DRAFT</code>. Click <strong>Release</strong> → status moves to <code>RELEASED</code> → operations remain <strong>PLANNED</strong> but are now eligible for material issue / capture / completion. The first material issue or capture flips the MO to <code>IN_PROGRESS</code>.</p>
+<h3 id="issuing-material">4.2 Issuing material</h3>
+<p>Click <strong>Issue material</strong> on the right pane → fill the variant, lot (optional), location, qty, and primary UoM → submit. Behind the scenes the service:</p>
+<ol type="1">
+<li>inserts an <code>inventory_txn</code> with <code>kind=CONSUME</code>,</li>
+<li>decrements the <code>inventory_balance</code> row at the source location,</li>
+<li>creates a <code>prod_material_issue</code>,</li>
+<li>flips the MO from <code>RELEASED</code> → <code>IN_PROGRESS</code> if it was the first capture.</li>
+</ol>
+<figure>
+<img src="screenshots/31-prod-issue.png" alt="Material issue dialog" /><figcaption aria-hidden="true">Material issue dialog</figcaption>
+</figure>
+<h3 id="declaring-an-output">4.3 Declaring an output</h3>
+<p>Click <strong>Declare output</strong>. Optionally supply an <code>output_lot_code</code> to create a new lot, or pass <code>lot_id</code> to add to an existing one. Linked input lots populate the <code>traceability_link</code> graph as <code>DERIVED_FROM</code> edges so the lineage sankey works.</p>
+<figure>
+<img src="screenshots/32-prod-output.png" alt="Output dialog" /><figcaption aria-hidden="true">Output dialog</figcaption>
+</figure>
+<h3 id="completing-an-operation">4.4 Completing an operation</h3>
+<p>Click <strong>Complete</strong> on any in-progress operation row. Supply <code>qty_good</code> and <code>qty_scrap</code>. The service writes an <code>OP_END</code> log row, flips the operation to <code>COMPLETED</code>, and (if every operation is done) flips the MO to <code>COMPLETED</code>.</p>
+<h3 id="route-critical-path-drawer">4.5 Route critical path drawer</h3>
+<p>Click <strong>Route critical path</strong> on the MO header. Drawer shows the linear chain of operations as a strip with <strong>Authored / Actual / Variance</strong> columns (Phase 3l.5). Variance is tinted green / amber / rose; live (in-progress) estimates are dashed.</p>
+<figure>
+<img src="screenshots/33-prod-route-cp.png" alt="Route critical path drawer" /><figcaption aria-hidden="true">Route critical path drawer</figcaption>
+</figure>
+<h3 id="material-flow-drawer-sankey-ux-rewrite-2026-05-07">4.6 Material flow drawer (sankey · UX rewrite 2026-05-07)</h3>
+<p>Click <strong>Material flow</strong>. The sankey shows the per-MO flow: input variants/lots → operation steps → output lots. Edge widths track <code>qty_primary</code>. Edge colour distinguishes:</p>
+<ul>
+<li><strong>issued</strong> — actual <code>prod_material_issue</code> row (indigo, solid);</li>
+<li><strong>planned</strong> — BOM-line projection when no issue exists yet (amber, dashed);</li>
+<li><strong>recipe</strong> — chemicals/dyes from the recipe step (Phase 3l.5, violet, dotted);</li>
+<li><strong>output</strong> — declared output qty (emerald gradient);</li>
+<li><strong>transition</strong> — synthetic step→step connector so the chain reads as a connected flow even before any material is issued (slate, wispy).</li>
+</ul>
+<p>The chart is <strong>responsive</strong> (fills its drawer; ResizeObserver-driven), hovering a link goes opaque while everything else dims, the tooltip is a small HTML card with formatted qty / UoM / lot id, and the floating top-right legend explains the colour codes. A footer summary (<code>2 issued · 1 planned · 2 transitions</code>) makes the edge mix obvious at a glance; for a fresh MO with no real material yet, an amber pill warns <em>“Nothing issued yet — chain is illustrative.”</em></p>
+<figure>
+<img src="screenshots/34-prod-material-flow.png" alt="Material flow sankey" /><figcaption aria-hidden="true">Material flow sankey</figcaption>
+</figure>
+<h3 id="lot-lineage-drawer">4.7 Lot lineage drawer</h3>
+<p>On the <strong>Outputs</strong> tab, click any lot id → the lineage drawer opens. Same sankey component in <code>mode="lineage"</code> mode. Toggle between <strong>Ancestors</strong> (BACKWARD) and <strong>Descendants</strong> (FORWARD); each node shows code · relation · qty-on-hand (Phase 3l.5).</p>
+<figure>
+<img src="screenshots/35-prod-lineage.png" alt="Lot lineage" /><figcaption aria-hidden="true">Lot lineage</figcaption>
+</figure>
+<h3 id="subcontracting-sc1-sc2-backend-web-pending">4.8 Subcontracting (SC1 + SC2 — backend, web pending)</h3>
+<p>Material sent out to a third-party processor (dyer, embroiderer, printer, …) is modelled as a <code>SubcontractJob</code>:</p>
+<ul>
+<li><strong>PLANNED</strong> → operator creates the job and pins it to an MO + op.</li>
+<li><strong>DISPATCHED</strong> → <code>POST /production/subcontract-jobs/{id}/dispatch</code> moves the lot from the dispatch location to a virtual <em>subcontract location</em> belonging to the supplier. Material legally stays the tenant’s, physically it is at the vendor.</li>
+<li><strong>RETURNED</strong> → <code>POST /production/subcontract-jobs/{id}/return</code> moves the processed material back. <strong>SC2</strong> — when the cumulative return qty ≥ dispatched qty, the service auto-spawns an <strong>INCOMING <code>InspectionLot</code></strong> anchored on the returned lot and pins its id back on <code>SubcontractJob.inspection_lot_id</code>. The operator clears it from <code>/quality</code> before the lot is released to next-step stock.</li>
+<li><strong>CLOSED</strong> → <code>POST /production/subcontract-jobs/{id}/close</code>. <strong>SC1</strong> — looks up the most-specific active <code>SubcontractRateCard</code> (variant
+<ul>
+<li>process_family &gt; variant &gt; process_family &gt; supplier-only), computes the billable charge (<code>return_qty × rate</code>), and drafts an AP <code>vendor_invoice</code> (idempotent on <code>job.invoice_id</code>). The default body <code>{"draft_invoice": true}</code> runs the auto-draft; pass <code>false</code> to close without creating the invoice.</li>
+</ul></li>
+</ul>
+<h4 id="rate-card">Rate card</h4>
+<pre class="http"><code>POST /api/v1/production/subcontract-rate-cards
+{
+  &quot;supplier_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;process_family&quot;: &quot;DYE&quot;,
+  &quot;product_variant_id&quot;: null,            // omit for family-wide rate
+  &quot;rate&quot;: &quot;8.50&quot;,
+  &quot;rate_uom_id&quot;: &quot;&lt;uoms.M&gt;&quot;,
+  &quot;currency&quot;: &quot;INR&quot;,
+  &quot;valid_from&quot;: &quot;2026-04-01&quot;,
+  &quot;valid_to&quot;: null,
+  &quot;is_active&quot;: true
+}</code></pre>
+<h4 id="end-to-end-curl">End-to-end (curl)</h4>
+<pre class="http"><code># 1. Create + dispatch
+POST /api/v1/production/subcontract-jobs
+{ &quot;number&quot;: &quot;SUB-DYE-1&quot;, &quot;production_order_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;production_operation_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;supplier_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;dispatch_qty&quot;: &quot;100&quot;, &quot;product_variant_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;lot_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;primary_uom_id&quot;: &quot;&lt;uoms.M&gt;&quot;,
+  &quot;dispatch_location_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;subcontract_location_id&quot;: &quot;&lt;uuid&gt;&quot; }
+POST /api/v1/production/subcontract-jobs/{id}/dispatch
+
+# 2. Return + auto-spawn inspection
+POST /api/v1/production/subcontract-jobs/{id}/return
+{ &quot;return_qty&quot;: &quot;100&quot; }
+# → response includes &quot;inspection_lot_id&quot;; clear it via /quality
+
+# 3. Close + auto-draft AP invoice
+POST /api/v1/production/subcontract-jobs/{id}/close
+{ &quot;draft_invoice&quot;: true }
+# → 100 × 8.50 = 850.00 INR drafted on the supplier&#39;s AP ledger</code></pre>
+<h4 id="deviations">Deviations</h4>
+<p>The <code>subcontract_deviation</code> table captures qty/quality issues at return (kind ∈ <code>SHORTAGE | DAMAGE | OFF_SPEC</code>, with optional <code>claim_amount</code>). Endpoints:</p>
+<ul>
+<li><code>POST/GET /api/v1/production/subcontract-deviations</code></li>
+</ul>
+<p>These feed the future ITC-04 / GST-57 job-work return when that report ships (per <code>docs/design/textile_modules.md</code> SC5).</p>
+<blockquote>
+<p><strong>Web roadmap.</strong> A dedicated <code>/subcontracting</code> page (Jobs · Aging · Rate cards · Deviations tabs) is planned in <strong>SC4</strong>; today these endpoints are scripted from operator-side jobs or the production-board action menu.</p>
+</blockquote>
+<hr />
+<h2 id="quality">5. Quality</h2>
+<p><code>/quality</code>. Five top-level tabs:</p>
+<h3 id="qc-plans">5.1 QC plans</h3>
+<p>List of plans. Each plan binds to a routing operation (or a product type). Open a plan to manage its <strong>parameters</strong> in a side drawer (min / max / target / unit, plus a <code>is_critical</code> flag).</p>
+<figure>
+<img src="screenshots/40-qa-plans.png" alt="QC plans" /><figcaption aria-hidden="true">QC plans</figcaption>
+</figure>
+<h3 id="inspections">5.2 Inspections</h3>
+<p>Lists every <code>inspection_lot</code>. Open a lot → measurement-entry drawer. Out-of-spec measurements flip the lot to <code>NOT_OK</code>; you can attach a non-conformance from the same drawer.</p>
+<figure>
+<img src="screenshots/41-qa-inspections.png" alt="Inspections" /><figcaption aria-hidden="true">Inspections</figcaption>
+</figure>
+<h3 id="non-conformances-capa">5.3 Non-conformances + CAPA</h3>
+<p>NC list with status badges (OPEN / IN_PROGRESS / CLOSED). Each NC links to one or more <strong>CAPA</strong> rows (corrective + preventive actions).</p>
+<figure>
+<img src="screenshots/42-qa-ncs-capa.png" alt="NCs + CAPA" /><figcaption aria-hidden="true">NCs + CAPA</figcaption>
+</figure>
+<h3 id="certificates">5.4 Certificates</h3>
+<p>Generate a signed PDF certificate for any passed lot. The PDF is rendered server-side and saved against the inspection lot.</p>
+<figure>
+<img src="screenshots/43-qa-certificates.png" alt="Certificates" /><figcaption aria-hidden="true">Certificates</figcaption>
+</figure>
+<hr />
+<h2 id="analytics-phase-3m-new">6. Analytics (Phase 3m, NEW)</h2>
+<p><code>/analytics</code>. Five KPI cards with weekly sparklines, a margin breakdown table, a per-machine utilization table, and a drill drawer.</p>
+<ul>
+<li><strong>OTIF</strong> — on-time-in-full % from <code>fact_sales</code>.</li>
+<li><strong>First-pass yield</strong> — <code>qty_good / (good + scrap)</code> from <code>fact_production</code>.</li>
+<li><strong>Defects per 100 m</strong> — from <code>fact_quality</code>.</li>
+<li><strong>Plan adherence</strong> — <code>qty_completed / qty_planned</code>.</li>
+<li><strong>Machine utilization</strong> — <code>actual / planned</code> minutes.</li>
+</ul>
+<p>The header carries a <strong>range picker</strong> (Last 30 days / Last 90 days / YTD), a <strong>margin pivot</strong> (customer ↔︎ article), and an <strong>ETL Refresh</strong> button that triggers <code>POST /analytics/refresh</code> to repopulate the warehouse from the OLTP tables.</p>
+<p>Click any card to open the <strong>drill drawer</strong>: shows the underlying fact rows joined with dim codes; the footer toggle narrows to “only breaches / only under target / only with defects” so the planner can pivot from headline to exception list without leaving the drawer.</p>
+<figure>
+<img src="screenshots/50-analytics.png" alt="Analytics dashboard" /><figcaption aria-hidden="true">Analytics dashboard</figcaption>
+</figure>
+<figure>
+<img src="screenshots/51-analytics-drill.png" alt="Drill drawer" /><figcaption aria-hidden="true">Drill drawer</figcaption>
+</figure>
+<hr />
+<h2 id="finance-ar-accounts-receivable-phase-4b">6.5 Finance — AR (Accounts Receivable, Phase 4b)</h2>
+<p><code>/finance</code> opens with the <strong>AR</strong> top-tab. Five elements:</p>
+<ol type="1">
+<li><strong>Aging tile strip</strong> — total outstanding plus the 5-bucket breakdown (Current / 1–30 / 31–60 / 61–90 / 90+).</li>
+<li><strong>AR aging by customer</strong> — same buckets pivoted by customer.</li>
+<li><strong>Invoices tab</strong> — every customer invoice with status pill (DRAFT / POSTED / PARTIALLY_PAID / PAID / VOIDED), Post button on drafts.</li>
+<li><strong>Payments tab</strong> — receipts with reference (UTR/UPI), method, applied amount, status.</li>
+<li><strong>+ New invoice</strong> + <strong>+ Receive payment</strong> modals at the top right.</li>
+</ol>
+<figure>
+<img src="screenshots/55-finance-ar.png" alt="Finance · AR" /><figcaption aria-hidden="true">Finance · AR</figcaption>
+</figure>
+<h3 id="posting-workflow">Posting workflow</h3>
+<ul>
+<li>Draft via the modal (or <code>POST /finance/invoices</code>) → status DRAFT.</li>
+<li>Click <strong>Post</strong> → emits a balanced journal: Dr AR (total) · Cr Revenue (subtotal) · Cr Tax-payable (tax_total).</li>
+<li>Receive payment → apply to one or more invoices → Post → emits Dr Cash · Cr AR · (Cr Customer Advances when amount &gt; applied).</li>
+<li>Each touched invoice’s <code>paid_total</code> / <code>balance</code> / <code>status</code> updates atomically with the payment posting.</li>
+</ul>
+<h3 id="voice-capture-ai-first">Voice capture (AI-first)</h3>
+<p>Speak “Bill <customer> for shipment SH-1042” through the existing Phase 2j voice channel — the <code>ai.interpret</code> heuristic returns a <code>DRAFT_INVOICE</code> intent, the executor explodes the shipment lines into a draft invoice for the AR clerk to confirm.</p>
+<h3 id="late-payment-risk">Late-payment risk</h3>
+<p><code>GET /finance/ar/late-payment-risk/{customer_id}</code> returns a P(late &gt; 30 days) score plus the three driver values (mean_days_late, paid_invoice_count, overdue_open_count). Cold starts at 0 with no history; grows monotonically with longer mean-days-late and outstanding-overdue counts.</p>
+<figure>
+<img src="screenshots/56-finance-create-invoice.png" alt="Finance · Create invoice modal" /><figcaption aria-hidden="true">Finance · Create invoice modal</figcaption>
+</figure>
+<hr />
+<h2 id="finance-ap-accounts-payable-phase-4c">6.6 Finance — AP (Accounts Payable, Phase 4c)</h2>
+<p>Switch to the <strong>AP (payables)</strong> top-tab. Same shape as AR with two extras specific to vendor-invoice flow.</p>
+<figure>
+<img src="screenshots/57-finance-ap.png" alt="Finance · AP" /><figcaption aria-hidden="true">Finance · AP</figcaption>
+</figure>
+<h3 id="way-match">3-way match</h3>
+<p>Every vendor-invoice line that links a <code>po_line_id</code> is cross-checked against the PO unit_price and the cumulative GRN qty (with tenant-tunable tolerance — defaults 5% qty, 2% price). The line picks one of:</p>
+<ul>
+<li><strong>MATCHED</strong> — within tolerance.</li>
+<li><strong>OVER_QTY</strong> — invoice qty exceeds (received qty + tolerance).</li>
+<li><strong>OVER_PRICE</strong> — invoice unit price exceeds PO unit price.</li>
+<li><strong>NO_PO_LINE</strong> — line couldn’t be linked (free-text invoice).</li>
+</ul>
+<p>The header status mirrors the worst case: any failure → <code>ON_HOLD</code>, all matched with PO links → <code>MATCHED</code>, free-text only → <code>DRAFT</code>. A red banner alerts the user to ON_HOLD invoices and the row’s <strong>Match column</strong> shows <code>N/N ok</code> (green) or <code>X/N fail</code> (rose).</p>
+<h3 id="ocr-upload-phase-4c-stub">OCR upload (Phase 4c stub)</h3>
+<p>The Log-vendor-invoice modal has two modes — <strong>Manual</strong> or <strong>OCR upload</strong>. OCR pastes raw text, runs the heuristic adapter (50% confidence by design — Phase 4i swaps in Mistral / Document AI / Textract via the adapter contract), and populates the lines for review.</p>
+<figure>
+<img src="screenshots/58-finance-vendor-invoice.png" alt="Finance · Log vendor invoice modal" /><figcaption aria-hidden="true">Finance · Log vendor invoice modal</figcaption>
+</figure>
+<h3 id="cash-out-forecast">Cash-out forecast</h3>
+<p>Sub-tab <strong>Cash-out forecast</strong> projects per-week vendor payments across a 60-day horizon. Overdue invoices land in week 0.</p>
+<h3 id="voice-ap">Voice (AP)</h3>
+<ul>
+<li>“Log vendor invoice PINV-1234 against PO-5678” → <code>LOG_VENDOR_INVOICE</code>.</li>
+<li>“Pay vendor 50000 for VINV-100 and VINV-101” → <code>PAY_VENDOR</code>.</li>
+</ul>
+<hr />
+<h2 id="finance-gl-general-ledger-phase-4d">6.7 Finance — GL (General Ledger, Phase 4d)</h2>
+<p>Switch to the <strong>GL (ledger)</strong> top-tab. Three sub-surfaces.</p>
+<h3 id="trial-balance">Trial balance</h3>
+<p>Per-account debit / credit / net at any <code>as_of</code> date. Net rule: ASSET / EXPENSE = debit-credit; LIABILITY / EQUITY / REVENUE / CONTRA = credit-debit. The totals row carries a <strong>balanced</strong> badge that tints rose if debits ≠ credits.</p>
+<p>The two filter inputs (<strong>Tag key / Tag value</strong>) narrow the trial balance by an exact-match <code>journal_line.tags</code> lookup, e.g. <code>cost_center = MARKETING</code> shows only lines tagged that way. Tags replace SAP-style cost-center / profit-center hierarchies — flat multi-tag dimensions on every journal line, queries filter by exact-key match, reorgs become metadata edits rather than ledger surgery.</p>
+<figure>
+<img src="screenshots/59a-finance-gl-tb.png" alt="Finance · GL trial balance" /><figcaption aria-hidden="true">Finance · GL trial balance</figcaption>
+</figure>
+<h3 id="posting-periods-continuous-close">Posting periods (continuous close)</h3>
+<p>Type a <strong>YYYY-MM</strong> and click:</p>
+<ul>
+<li><strong>Soft-close</strong> — posts still allowed but stamped <code>late_post=true</code> on every line, so audit can filter for late entries.</li>
+<li><strong>Hard-close</strong> — posts blocked outright (server returns 409).</li>
+<li><strong>Reopen</strong> — flips back to OPEN. The <code>late_post</code> flags on already-posted lines stay set.</li>
+</ul>
+<p>Periods that haven’t been touched are treated as OPEN (no row required).</p>
+<figure>
+<img src="screenshots/59b-finance-gl-periods.png" alt="Finance · GL periods" /><figcaption aria-hidden="true">Finance · GL periods</figcaption>
+</figure>
+<h3 id="allocations-driver-based">Allocations (driver-based)</h3>
+<p>Replaces SAP cycles like KSU3/KSV5/KSII. Each rule says:</p>
+<blockquote>
+<p>Pick journal lines for <code>(account_tag, filter_tags)</code> in month <code>YYYY-MM</code>, sum the net (Dr − Cr), then re-distribute it across <code>targets</code> (each a <code>(weight, tags)</code> pair). The engine normalises weights and emits one debit per target plus a closing credit on the source bucket.</p>
+</blockquote>
+<ul>
+<li><strong>Preview</strong> runs the math without committing — the table below shows the proposed lines.</li>
+<li><strong>Run</strong> posts the journal at <code>min(month_end, today)</code> so a trial-balance <code>as_of=today</code> picks it up immediately within the running month.</li>
+</ul>
+<p>The last target absorbs rounding so the legs balance to the cent.</p>
+<figure>
+<img src="screenshots/59c-finance-gl-allocations.png" alt="Finance · GL allocations" /><figcaption aria-hidden="true">Finance · GL allocations</figcaption>
+</figure>
+<hr />
+<h2 id="sales-order-entry-phase-5a.1">6.8 Sales — Order entry (Phase 5a.1)</h2>
+<p><code>/sales</code>. Two-pane layout:</p>
+<ul>
+<li><strong>Left pane</strong> — every sales order with status pill (DRAFT / CONFIRMED / IN_PROGRESS / CLOSED / CANCELLED), customer name, requested delivery, total amount.</li>
+<li><strong>Right pane</strong> — selected SO header + line table + per-customer exposure tile (see §6.10).</li>
+</ul>
+<figure>
+<img src="screenshots/53-sales-orders.png" alt="Sales — orders list + detail" /><figcaption aria-hidden="true">Sales — orders list + detail</figcaption>
+</figure>
+<h3 id="adding-a-line-auto-pricing">Adding a line (auto-pricing)</h3>
+<p>Click <strong>+ Add line</strong> on a DRAFT SO. The modal collects sequence, product variant, qty, UoM, and an <em>optional</em> unit price. <strong>If you leave unit price blank</strong>, the Phase 5a.2 pricing engine resolves it on the server before insert: customer-specific price list beats default; variant-specific entry beats list-wide; largest qty-tier ≤ requested wins. The resolved price is stamped on the line and the SO header’s <code>total_amount</code> is recomputed.</p>
+<figure>
+<img src="screenshots/54-sales-add-line.png" alt="Sales — add-line modal (auto-pricing)" /><figcaption aria-hidden="true">Sales — add-line modal (auto-pricing)</figcaption>
+</figure>
+<blockquote>
+<p><strong>Demo data.</strong> The seed creates <code>SO-DEMO-01</code> (DRAFT, two auto-priced lines for CUST-01 — G-01 picks up the negotiated 618/PCS, F-01 picks up the default 180/M) and <code>SO-DEMO-02</code> (CONFIRMED for CUST-02 with a single G-01 line at the explicit list price 650/PCS).</p>
+</blockquote>
+<h2 id="sales-price-lists-phase-5a.2">6.9 Sales — Price lists (Phase 5a.2)</h2>
+<p><code>/sales/price-lists</code>. Same two-pane shape. The left pane lists every price list (DRAFT / ACTIVE / ARCHIVED); a single <strong>default</strong> ACTIVE list is the tenant-wide fallback, customer-specific lists override it for matched customers.</p>
+<figure>
+<img src="screenshots/52-price-lists.png" alt="Price lists — list view" /><figcaption aria-hidden="true">Price lists — list view</figcaption>
+</figure>
+<p>The detail pane shows header + the entry table. Each entry binds:</p>
+<ul>
+<li><code>product_variant_id</code> <em>(optional — list-wide entry when null)</em>,</li>
+<li><code>min_qty</code> — qty tier; the engine picks the largest tier ≤ requested,</li>
+<li><code>unit_price</code> + <code>discount_pct</code> — applied as <code>effective_unit_price = unit_price × (1 − discount_pct/100)</code>,</li>
+<li><code>valid_from / valid_to</code> — temporal envelope.</li>
+</ul>
+<figure>
+<img src="screenshots/52a-price-list-detail.png" alt="Price list — detail" /><figcaption aria-hidden="true">Price list — detail</figcaption>
+</figure>
+<h3 id="post-salesresolve-price-debugging-the-engine"><code>POST /sales/resolve-price</code> — debugging the engine</h3>
+<p>Probe the engine directly with the tenant’s customer + variant + qty:</p>
+<pre class="http"><code>POST /api/v1/sales/resolve-price
+{ &quot;customer_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;product_variant_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;qty&quot;: &quot;200&quot; }</code></pre>
+<p>The response carries the resolved <code>effective_unit_price</code>, the matching <code>price_list_code</code> + <code>entry_id</code>, the chosen <code>min_qty_tier</code>, and a <code>source</code> field (<code>customer_specific</code> / <code>default_list</code> / <code>no_match</code>) so the support team can answer <em>why</em> a particular price came back without re-tracing the resolution rules by hand.</p>
+<h2 id="sales-credit-limit-enforcement-phase-5a.3">6.10 Sales — Credit-limit enforcement (Phase 5a.3)</h2>
+<p>The Sales page header carries a per-customer <strong>credit-exposure tile</strong> populated by <code>GET /sales/customers/{id}/credit-exposure</code>:</p>
+<ul>
+<li><strong>credit_limit</strong> — from <code>partners.customer.credit_limit</code>;</li>
+<li><strong>open_ar</strong> — sum of POSTED + PARTIALLY_PAID invoices’ balance;</li>
+<li><strong>open_so</strong> — sum of CONFIRMED + IN_PROGRESS sales-order totals;</li>
+<li><strong>exposure</strong> — <code>open_ar + open_so</code>;</li>
+<li><strong>available</strong> — <code>credit_limit − exposure</code> (null when no limit set).</li>
+</ul>
+<figure>
+<img src="screenshots/53-sales-orders.png" alt="Credit-limit + confirm-with-override" /><figcaption aria-hidden="true">Credit-limit + confirm-with-override</figcaption>
+</figure>
+<h3 id="confirming-an-so">Confirming an SO</h3>
+<p>The <strong>Confirm</strong> button on a DRAFT SO calls <code>POST /sales/orders/{id}/confirm</code>. The service:</p>
+<ol type="1">
+<li>recomputes the customer’s credit exposure (open AR + open SO);</li>
+<li>adds the SO total being confirmed;</li>
+<li>compares against the customer’s <code>credit_limit</code>;</li>
+<li>flips the SO from DRAFT → CONFIRMED <strong>iff</strong> the new exposure stays under the limit (or no limit is set, or the user passed <code>override_credit=true</code>).</li>
+</ol>
+<p>If the exposure would exceed the limit, the endpoint returns a <strong>structured 409</strong>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;error_code&quot;</span><span class="fu">:</span> <span class="st">&quot;sales.credit_limit_exceeded&quot;</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;exposure&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;credit_limit&quot;</span><span class="fu">:</span> <span class="st">&quot;500000&quot;</span><span class="fu">,</span> <span class="dt">&quot;open_ar&quot;</span><span class="fu">:</span> <span class="st">&quot;450000&quot;</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&quot;open_so&quot;</span><span class="fu">:</span> <span class="st">&quot;20000&quot;</span><span class="fu">,</span> <span class="dt">&quot;exposure&quot;</span><span class="fu">:</span> <span class="st">&quot;470000&quot;</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&quot;available&quot;</span><span class="fu">:</span> <span class="st">&quot;30000&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;so_total&quot;</span><span class="fu">:</span> <span class="st">&quot;65000&quot;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>The front-end opens a small confirmation dialog: <em>“This SO would push CUST-01’s exposure 35,000 over their 5L limit. Override?”</em> with a <strong>Confirm anyway</strong> button that re-fires the call with <code>override_credit: true</code>. Override usage is audited via <code>credit_override_used</code> on the response.</p>
+<blockquote>
+<p><strong>Demo data.</strong> The seed sets credit limits on CUST-01 (₹5L), CUST-02 (₹25L), CUST-03 (₹1Cr). SO-DEMO-02 confirms cleanly under CUST-02’s limit. Try opening SO-DEMO-01 (DRAFT, ~155k for CUST-01) and clicking Confirm — it stays under the 5L limit with no override needed; bump the line qty up and the override path fires.</p>
+</blockquote>
+<hr />
+<h2 id="inventory-phase-7-new">7. Inventory (Phase 7, NEW)</h2>
+<p><code>/inventory</code>. Header tile strip + three-tab table:</p>
+<ul>
+<li><strong>Tile strip</strong> — total locations · total lots · lots in quarantine (rendered in amber when &gt; 0) · balance rows with non-zero qty.</li>
+<li><strong>Balances tab</strong> <em>(default)</em> — qty-on-hand pivoted by (variant × lot × location). Sortable by qty-primary, filterable by variant / lot / location text, and a <em>Hide zero-qty rows</em> toggle so the page stays useful as movement history grows.</li>
+<li><strong>Lots tab</strong> — every lot with supplier batch, shade, and status badge (<code>CLEARED</code> green / <code>QUARANTINED</code> amber). The <strong>View</strong> button on a row opens the existing <strong>lot lineage drawer</strong> (sankey) — same component the production board uses.</li>
+<li><strong>Locations tab</strong> — every location under every warehouse, with <code>kind</code> badge (<code>BIN</code> / <code>STAGING</code> / <code>QC_HOLD</code> / <code>DISPATCH</code> etc.).</li>
+</ul>
+<figure>
+<img src="screenshots/61-inventory-balances.png" alt="Inventory · Balances tab" /><figcaption aria-hidden="true">Inventory · Balances tab</figcaption>
+</figure>
+<figure>
+<img src="screenshots/62-inventory-lots.png" alt="Inventory · Lots tab" /><figcaption aria-hidden="true">Inventory · Lots tab</figcaption>
+</figure>
+<figure>
+<img src="screenshots/63-inventory-locations.png" alt="Inventory · Locations tab" /><figcaption aria-hidden="true">Inventory · Locations tab</figcaption>
+</figure>
+<h3 id="post-movement-admin-shortcut">Post movement (admin shortcut)</h3>
+<p>The <strong>+ Post movement</strong> button at the page header opens a single modal that wraps <code>POST /inventory/movements</code>. Select the kind (RECEIPT / ISSUE / TRANSFER / ADJUST), the variant, the source location (and destination if TRANSFER), an optional lot, qty + UoM, and a note. The modal is kept tight on purpose — it’s a fallback for the cases where the production / sales captures don’t fire (manual reconciliation, opening balance loads, cycle counts).</p>
+<figure>
+<img src="screenshots/64-inventory-post-movement.png" alt="Inventory · Post movement modal" /><figcaption aria-hidden="true">Inventory · Post movement modal</figcaption>
+</figure>
+<blockquote>
+<p><strong>Where movements come from in normal operation.</strong> Most balance rows on this page are produced by the production-board capture path (material issues + outputs) and the sales-shipment ship action — the <code>/inventory</code> page is the consolidated read-out, not the primary entry point.</p>
+</blockquote>
+<h3 id="endpoints-still-available-for-scripted-flows">Endpoints (still available for scripted flows)</h3>
+<ul>
+<li><code>GET /inventory/locations</code>, <code>GET /inventory/lots</code>, <code>GET /inventory/balances</code></li>
+<li><code>POST /inventory/movements</code> (RECEIPT, ISSUE, TRANSFER, ADJUST, PRODUCE, CONSUME, PACK, UNPACK)</li>
+<li><code>GET /inventory/traceability/{lot_id}</code> for the lineage DAG (powers the lineage drawer).</li>
+</ul>
+<hr />
+<h2 id="a.-receiving-gate-entry-grn-qa-approve-phase-mmi-grn-new-in-v1.5">7A. Receiving · Gate Entry → GRN → QA approve (Phase MMI-GRN, NEW in v1.5)</h2>
+<p>End-to-end receiving lives entirely on the existing <code>purchase.grn</code> table — V2D’s one-schema, RLS-multitenant convention means there are <strong>no parallel <code>tbl_*</code> tables</strong>. Three states co-operate:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>States</th>
+<th>Where to find it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Gate entry</strong> (<code>purchase.gate_entry</code>)</td>
+<td>NEW → ACKNOWLEDGED → GRN_CREATED → CLOSED (+ CANCELLED)</td>
+<td><code>/inventory/gate-entries</code></td>
+</tr>
+<tr class="even">
+<td><strong>GRN</strong> (<code>purchase.grn</code>)</td>
+<td>DRAFT → POSTED (or CANCELLED)</td>
+<td><code>/inventory/goods-receipts</code></td>
+</tr>
+<tr class="odd">
+<td><strong>GRN line</strong> (<code>purchase.grn_line.item_status</code>)</td>
+<td>PENDING → ACCEPTED / REJECTED</td>
+<td>inside each GRN’s drawer</td>
+</tr>
+</tbody>
+</table>
+<p>The flow is <strong>one continuous transition</strong>: a GRN posted against a gate entry advances the gate to <code>GRN_CREATED</code>; the per-line QA approve flips lines terminal one at a time; once <strong>every</strong> line is terminal the GRN finalises to <code>POSTED</code>, the PO (if linked) moves to <code>RECEIVING</code>, and the gate entry closes — all in a single service call (<code>grn_workflow_service.qa_approve_line</code>).</p>
+<h3 id="a.1-gate-entries-the-security-gate-arrival-log">7A.1 Gate entries — the security-gate arrival log</h3>
+<p><code>/inventory/gate-entries</code>. The watchman logs every arrival (<code>COURIER</code> / <code>PERSON</code> / <code>GOODS</code>), even before the supplier or PO is identified. A row carries <code>bill_dc_da_no</code>, <code>bill_date</code>, <code>vehicle_no</code>, <code>no_of_items</code>, and an optional <code>supplier_id</code> (plus a free-text <code>supplier_customer</code> for walk-ins).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Status</th>
+<th>Means</th>
+<th>Operator action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NEW</strong></td>
+<td>Watchman logged the arrival</td>
+<td>The receiving bay <strong>acknowledges</strong> once they’re ready</td>
+</tr>
+<tr class="even">
+<td><strong>ACKNOWLEDGED</strong></td>
+<td>Bay confirmed; ready to GRN</td>
+<td>Receiving creates a GRN citing this entry</td>
+</tr>
+<tr class="odd">
+<td><strong>GRN_CREATED</strong></td>
+<td>A GRN has been posted against the entry</td>
+<td>Automatic — set by the GRN POST</td>
+</tr>
+<tr class="even">
+<td><strong>CLOSED</strong></td>
+<td>All GRN lines terminal</td>
+<td>Automatic — set when the GRN flips POSTED</td>
+</tr>
+<tr class="odd">
+<td><strong>CANCELLED</strong></td>
+<td>Aborted (e.g. wrong delivery, refused)</td>
+<td>Allowed only from NEW or ACKNOWLEDGED</td>
+</tr>
+</tbody>
+</table>
+<p>Endpoints: <code>POST /api/v1/purchasing/gate-entries</code>, <code>POST /api/v1/purchasing/gate-entries/{id}/{acknowledge,close,cancel}</code>.</p>
+<h3 id="a.2-goods-receipt-grn-direct-or-po-bound">7A.2 Goods Receipt (GRN) — direct or PO-bound</h3>
+<p><code>/inventory/goods-receipts</code>. Click <strong>+ GRN</strong> to capture the header:</p>
+<ul>
+<li><strong>Supplier</strong> + <strong>receiving store</strong> (a BIN-kind location) are required.</li>
+<li><strong>Purchase order</strong> is <strong>optional</strong> (since v1.5) — direct GRNs against samples, free issues, or returns are now representable. A PO-bound GRN auto-bumps <code>po_line.qty_received</code> on QA approve and advances the PO to <code>RECEIVING</code>.</li>
+<li><strong>Gate entry</strong> (optional) — picking one advances the gate to <code>GRN_CREATED</code> in the same call.</li>
+<li><strong>DC / Invoice no</strong>, <strong>invoice date</strong> — the supplier-printed references that flow into the AP-invoice stub later.</li>
+</ul>
+<p>Then add one or more lines via the <strong>+ Line</strong> button. Each line is a <em>promise</em> of what the supplier delivered; nothing hits inventory until QA approves.</p>
+<h3 id="a.3-per-line-qa-approve-where-inventory-actually-opens">7A.3 Per-line QA approve — where inventory actually opens</h3>
+<p>Drill into a DRAFT GRN, click <strong>QA approve</strong> on a PENDING line. The modal has two tabs:</p>
+<h4 id="approve-tab-creates-inventory">Approve tab (creates inventory)</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Destination store</strong></td>
+<td>Defaults to the GRN’s <code>received_at_location_id</code>; can be overridden per line (e.g. quarantine bin).</td>
+</tr>
+<tr class="even">
+<td><strong>Batch code</strong></td>
+<td>Used as the lot’s <code>code</code> (so two lines from the same batch share a lot).</td>
+</tr>
+<tr class="odd">
+<td><strong>Shade / Mfg date / Expiry date / Lot no</strong></td>
+<td>Stamped on <code>inventory.lot.attributes</code>.</td>
+</tr>
+<tr class="even">
+<td><strong>Unit cost</strong></td>
+<td><strong>Opens a FIFO valuation layer</strong> (MMI-F) at this cost. Leave blank to carry over the PO line price.</td>
+</tr>
+<tr class="odd">
+<td><strong>Packages</strong></td>
+<td>One row per physical handling unit (CONE / ROLL / BAG / CARTON / BUNDLE / BEAM / DRUM / PALLET). Quantity + UoM per row; optional <code>supplier_reference_code</code> and <code>qr_code</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>On submit, the service:</p>
+<ol type="1">
+<li>Resolves the destination location.</li>
+<li>Creates / reuses an <code>inventory.lot</code> (keyed on the line’s lot or the operator-supplied <code>batch_code</code>).</li>
+<li>Looks up each <code>package_type</code> against the tenant’s <code>inventory.hu_type</code> master and creates one <code>HandlingUnit</code> per row (with <code>weight_kg</code> / <code>length_m</code> / <code>pieces</code> filled in per UoM).</li>
+<li>Registers any QR codes in <code>inventory.qr_label</code> so the unit is scannable from the floor immediately. Duplicate QR codes hit a <strong>409</strong>.</li>
+<li>Posts a single <code>inventory_txn(RECEIPT)</code> via <code>inv_service.post_movement</code> — this is the key hook that atomically writes the txn + updates the balance + opens the FIFO valuation layer (MMI-F).</li>
+<li>Stamps the line: <code>item_status='ACCEPTED'</code>, <code>lot_id</code>, and <code>inventory_txn_id</code>.</li>
+<li>If <code>po_line_id</code> is set: <code>po_line.qty_received += total_qty</code>.</li>
+<li>Calls <code>_maybe_finalise_grn</code>: if every line is terminal, flip GRN → <code>POSTED</code>, PO → <code>RECEIVING</code>, gate → <code>CLOSED</code>.</li>
+</ol>
+<h4 id="reject-tab">Reject tab</h4>
+<p>A single <code>reject_reason</code> text. Marks the line <code>REJECTED</code>; no inventory is created. Once every line is terminal the GRN still finalises (POSTED) — rejected lines are just audit breadcrumbs.</p>
+<h3 id="a.4-worked-example-curl">7A.4 Worked example (curl)</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Watchman logs the arrival.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST /api/v1/purchasing/gate-entries <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;number&quot;: &quot;GE-2026-0001&quot;,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;receipt_type&quot;: &quot;GOODS&quot;,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;supplier_id&quot;: &quot;&lt;uuid&gt;&quot;,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;bill_dc_da_no&quot;: &quot;DC-7782&quot;,</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;vehicle_no&quot;: &quot;TN-01-AB-1234&quot;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="st">}&#39;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># → status &quot;NEW&quot;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Receiving bay acknowledges.</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST /api/v1/purchasing/gate-entries/{id}/acknowledge</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># → status &quot;ACKNOWLEDGED&quot;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Direct GRN (no PO) against the gate.</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST /api/v1/purchasing/grns <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;number&quot;: &quot;GRN-2026-0001&quot;,</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;supplier_id&quot;: &quot;&lt;uuid&gt;&quot;,</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;received_at_location_id&quot;: &quot;&lt;store-uuid&gt;&quot;,</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;gate_entry_id&quot;: &quot;&lt;gate-uuid&gt;&quot;,</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;dc_invoice_no&quot;: &quot;DC-7782&quot;</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="st">}&#39;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Gate auto-advances to &quot;GRN_CREATED&quot;.</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Add a line.</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST /api/v1/purchasing/grn-lines <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;grn_id&quot;: &quot;&lt;grn-uuid&gt;&quot;, &quot;sequence&quot;: 1,</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;product_variant_id&quot;: &quot;&lt;yarn-v-uuid&gt;&quot;,</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;qty_primary&quot;: &quot;100&quot;, &quot;primary_uom_id&quot;: &quot;&lt;kg-uuid&gt;&quot;,</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;description&quot;: &quot;Acme 40s indigo&quot;</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="st">}&#39;</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. QA approves the line. Two CONEs of 60 + 40 KG; one QR.</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST /api/v1/purchasing/grns/{grn}/lines/{line}/qa-approve <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;store_location_id&quot;: &quot;&lt;store-uuid&gt;&quot;,</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;batch_code&quot;: &quot;B-2026-031&quot;,</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;shade&quot;: &quot;indigo&quot;,</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;unit_cost&quot;: &quot;120&quot;,</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;currency_code&quot;: &quot;INR&quot;,</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;units&quot;: [</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="st">    {&quot;package_type&quot;:&quot;CONE&quot;,&quot;quantity&quot;:&quot;60&quot;,&quot;uom_code&quot;:&quot;KG&quot;,&quot;qr_code&quot;:&quot;QR-CONE-001&quot;},</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="st">    {&quot;package_type&quot;:&quot;CONE&quot;,&quot;quantity&quot;:&quot;40&quot;,&quot;uom_code&quot;:&quot;KG&quot;}</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="st">  ]</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="st">}&#39;</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="co"># → GRN flips POSTED, gate flips CLOSED, FIFO layer opens at 120 INR/KG.</span></span></code></pre></div>
+<h3 id="a.5-endpoints">7A.5 Endpoints</h3>
+<ul>
+<li><code>POST /api/v1/purchasing/gate-entries</code> · CRUD list/get also exposed.</li>
+<li><code>POST /api/v1/purchasing/gate-entries/{id}/acknowledge</code></li>
+<li><code>POST /api/v1/purchasing/gate-entries/{id}/close</code></li>
+<li><code>POST /api/v1/purchasing/gate-entries/{id}/cancel</code></li>
+<li><code>POST /api/v1/purchasing/grns</code> <em>(custom POST — auto-advances the gate)</em></li>
+<li><code>POST /api/v1/purchasing/grn-lines</code></li>
+<li><code>POST /api/v1/purchasing/grns/{id}/lines/{line}/qa-approve</code></li>
+</ul>
+<blockquote>
+<p><strong>Legacy compatibility.</strong> <code>POST /api/v1/purchasing/grns/{id}/post</code> (the v1.4 “post entire GRN at once” call) is still present for scripted flows but <strong>bypasses FIFO valuation</strong> — prefer per-line QA approve for any path that needs costing or traceability.</p>
+</blockquote>
+<h3 id="a.6-permissions-iam-verbs">7A.6 Permissions (IAM verbs)</h3>
+<ul>
+<li><code>purchasing:gate-entry.{read,list,create,update,delete,export}</code></li>
+<li><code>purchasing:gate-entry.acknowledge</code> — workflow</li>
+<li><code>purchasing:gate-entry.close</code> — workflow</li>
+<li><code>purchasing:gate-entry.cancel</code> — destructive, MFA-required</li>
+<li><code>purchasing:grn.qa-approve</code> — workflow</li>
+</ul>
+<hr />
+<h2 id="devices-shop-floor-mes">8. Devices (shop-floor MES)</h2>
+<p><code>/devices</code>. Lists every enrolled device (tablet / phone / scanner) with status pills (PENDING / ACTIVE / REVOKED / LOST). Admins can:</p>
+<ul>
+<li>enroll a device (returns a one-time enrollment code + QR);</li>
+<li>revoke a device;</li>
+<li>view <code>last_attestation_at</code> for compliance.</li>
+</ul>
+<p>The actual capture endpoints (<code>/mes/capture/voice</code>, <code>/mes/capture/qr</code>) are called by the <strong>Voice2Data mobile app</strong>, not the web console.</p>
+<figure>
+<img src="screenshots/60-devices.png" alt="Devices" /><figcaption aria-hidden="true">Devices</figcaption>
+</figure>
+<hr />
+<h2 id="end-to-end-order-to-cash-walkthrough">9. End-to-end Order-to-Cash walkthrough</h2>
+<p>This section walks the full happy-path on the demo tenant.</p>
+<h3 id="step-1-master-data-is-in-place">Step 1 — Master data is in place</h3>
+<p>Use <code>scripts/seed_demo.py</code> to populate plants, work centers, products, BOMs, routings, customers, and lots. Verify on <code>/masters/products</code> and <code>/masters/routings</code>.</p>
+<h3 id="step-2-customer-places-a-sales-order-phase-5a.1">Step 2 — Customer places a Sales Order (Phase 5a.1)</h3>
+<p>On <code>/sales</code>, click <strong>+ New SO</strong>. Fill the modal (number, customer, requested delivery). The new SO appears DRAFT in the left pane. Open it → <strong>+ Add line</strong> → variant + qty + UoM (leave unit price blank to invoke the auto-pricing engine, §6.9). Repeat per line.</p>
+<p>Click <strong>Confirm</strong> to flip DRAFT → CONFIRMED. The credit-limit check (§6.10) runs server-side and either confirms cleanly or returns a structured 409 with the exposure breakdown — confirm with override if a supervisor approves.</p>
+<p>API-only path (idempotency / scripted seeding):</p>
+<pre class="http"><code>POST /api/v1/sales/orders
+{ &quot;number&quot;: &quot;SO-1001&quot;, &quot;customer_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;currency&quot;: &quot;INR&quot;,
+  &quot;status&quot;: &quot;DRAFT&quot;, &quot;requested_delivery&quot;: &quot;2026-05-20&quot; }
+
+POST /api/v1/sales/order-lines
+{ &quot;sales_order_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;sequence&quot;: 1,
+  &quot;product_variant_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;qty_ordered&quot;: &quot;100&quot;,
+  &quot;uom_id&quot;: &quot;&lt;uoms.M&gt;&quot; }   # unit_price omitted → auto-priced
+
+POST /api/v1/sales/orders/&lt;id&gt;/confirm
+{ &quot;override_credit&quot;: false }</code></pre>
+<h3 id="step-3-planner-runs-mrp">Step 3 — Planner runs MRP</h3>
+<p>On <code>/planning</code>, click <strong>Replan</strong>. The service:</p>
+<ol type="1">
+<li>collects demand from SO + forecast + customer schedule + inquiry + quote streams,</li>
+<li>aggregates per (variant, plant) into <code>demand_bucket</code> rows,</li>
+<li>emits PROPOSED <code>MaterialPlan</code> rows (PRODUCE / PURCHASE).</li>
+</ol>
+<p>The PSM timeline then shows the proposed jobs.</p>
+<figure>
+<img src="screenshots/70-flow-mrp.png" alt="Run MRP" /><figcaption aria-hidden="true">Run MRP</figcaption>
+</figure>
+<h3 id="step-4-planner-firms-the-plans">Step 4 — Planner firms the plans</h3>
+<p>On the PSM scenario, multi-select the proposed plans → <strong>Firm</strong>. PRODUCE plans become <code>production_demand</code> (NEW); PURCHASE plans become <code>purchase.requisition</code> (DRAFT).</p>
+<h3 id="step-5-supervisor-creates-the-mo">Step 5 — Supervisor creates the MO</h3>
+<p>On <code>/production</code>, click <strong>+ New MO</strong>, fill the modal (Section 4.1), submit. The new MO appears on the board in <code>DRAFT</code> status with operations already exploded from the routing. (API-only path: <code>POST /api/v1/production/orders</code> with the same fields the modal collects.)</p>
+<h3 id="step-6-release-the-mo">Step 6 — Release the MO</h3>
+<p>On <code>/production</code>, select the MO → click <strong>Release</strong>. Status moves DRAFT → RELEASED; operations move PLANNED.</p>
+<h3 id="step-7-shop-floor-captures">Step 7 — Shop floor captures</h3>
+<p>On the mobile app, operators capture material draws (voice / QR) and operation completions. These land as <code>prod_material_issue</code>, <code>prod_op_log</code>, and <code>prod_output</code> rows. Watch the <code>/production</code> board update via 8-second polling.</p>
+<h3 id="step-8-quality-inspection">Step 8 — Quality inspection</h3>
+<p>On <code>/quality</code>, an <code>inspection_lot</code> is created automatically when an operation that has <code>qc_required=true</code> completes. Open it → enter measurements → out-of-spec triggers an NC.</p>
+<h3 id="step-9-output-is-declared">Step 9 — Output is declared</h3>
+<p>Once the last operation of the MO is <code>COMPLETED</code>, the MO status flips to <code>COMPLETED</code> and the FG lot lives at the dispatch location.</p>
+<h3 id="step-10-ship">Step 10 — Ship</h3>
+<p>SO → Shipment is API-only today:</p>
+<pre class="http"><code>POST /api/v1/sales/shipments
+{
+  &quot;number&quot;: &quot;SH-1001&quot;, &quot;sales_order_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;customer_id&quot;: &quot;&lt;uuid&gt;&quot;, &quot;dispatch_location_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;status&quot;: &quot;DRAFT&quot;, &quot;shipped_date&quot;: &quot;2026-05-19&quot;
+}</code></pre>
+<p>Add shipment lines, then:</p>
+<pre class="http"><code>POST /api/v1/sales/shipments/&lt;id&gt;/ship</code></pre>
+<p>This flips the shipment to <code>SHIPPED</code>, decrements stock at the dispatch location, and stamps <code>sales_order_line.qty_shipped</code>.</p>
+<h3 id="step-11-analytics-etl">Step 11 — Analytics ETL</h3>
+<p>On <code>/analytics</code>, click <strong>Refresh ETL</strong>. The warehouse picks up the new shipment and the OTIF / margin tiles update on the next render.</p>
+<figure>
+<img src="screenshots/71-flow-analytics-after-etl.png" alt="Analytics after ETL" /><figcaption aria-hidden="true">Analytics after ETL</figcaption>
+</figure>
+<h3 id="step-12-cash-phase-4b4c4d-shipped">Step 12 — Cash (Phase 4b/4c/4d — shipped)</h3>
+<p>The order-to-cash loop closes via <code>/finance</code>:</p>
+<ul>
+<li><strong>Phase 4b — AR</strong> (Section 6.5): create the customer invoice from the shipment (manual or via voice), Post → Dr AR / Cr Revenue; receive payment → apply to invoices → Post → Dr Cash / Cr AR.</li>
+<li><strong>Phase 4c — AP</strong> (Section 6.6): supplier invoices flow in (manual or OCR), 3-way match against PO/GRN, Post → Dr Inventory or Expense / Cr AP; vendor payments mirror the AR flow.</li>
+<li><strong>Phase 4d — GL</strong> (Section 6.7): trial balance shows debit/credit/ net per account at any <code>as_of</code> date; soft- or hard-close the period to gate further posts; allocations re-tag a source bucket across target tags weighted proportionally.</li>
+</ul>
+<p>Every Posted journal entry shows up on <code>/analytics</code> after the next ETL refresh — OTIF, FPY, defect rates, and margin all read from the same fact tables that AR / AP entries land in.</p>
+<hr />
+<h2 id="v2d-aid-loom-state-qa-4-point-grading">10. V2D-AID — Loom-state QA (4-point grading)</h2>
+<p><code>/aid/loom-state</code>. The first product line under the <strong>V2D-AID</strong> suite. Per-roll fabric inspection: log defects, the system computes the penalty using the industry-standard <strong>4-point rule</strong>, normalises by area (per 100 sq.yd), and emits a grade (<strong>A · B · C · REJECT</strong>) that tags the inventory lot. The grade flows downstream into pickers and the dispatch action — see §10.4.</p>
+<figure>
+<img src="screenshots/80-aid-loom-state.png" alt="Loom-state QA · per-roll inspection" /><figcaption aria-hidden="true">Loom-state QA · per-roll inspection</figcaption>
+</figure>
+<h3 id="the-4-point-rule">10.1 The 4-point rule</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Defect length</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>≤ 3 in</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>3 – 6 in</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>6 – 9 in</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>&gt; 9 in</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Hole / opening, any size</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>The same function evaluates the rule on the backend (<code>app.modules.quality.service.compute_defect_points</code>) and on the front-end (<code>computeDefectPointsClient</code> in <code>web/src/api/queries.ts</code>) so the <strong>live <code>= N pt</code> chip</strong> in the add-defect form matches what the server will record.</p>
+<h3 id="grade-thresholds">10.2 Grade thresholds</h3>
+<p>Industry-standard for first-quality fabric:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Points / 100 sq.yd</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>≤ 20</td>
+<td><strong>A</strong></td>
+</tr>
+<tr class="even">
+<td>20 – 40</td>
+<td><strong>B</strong></td>
+</tr>
+<tr class="odd">
+<td>40 – 60</td>
+<td><strong>C</strong></td>
+</tr>
+<tr class="even">
+<td>&gt; 60</td>
+<td><strong>REJECT</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A roll’s <code>area_sqyd</code> is <code>length_m × width_cm × 0.011960</code>. The service stamps the final grade on <code>quality.inspection_lot.final_grade</code> <strong>and</strong> mirrors it onto <code>inventory.lot.attributes.loom_state_grade</code> so downstream surfaces (Inventory page, pickers, dispatch) see it immediately.</p>
+<h3 id="operator-flow">10.3 Operator flow</h3>
+<ol type="1">
+<li><strong>Start a roll</strong> — click <strong>+ New roll</strong> on <code>/aid/loom-state</code>. Pick the fabric lot, enter roll number + length (m) + width (cm). GSM is optional.</li>
+<li><strong>Add defects inline</strong> — pick a defect type from the dropdown (SLUB · BROKEN_END · BROKEN_PICK · OIL_STAIN · KNOT · HOLE · MISSING_PICK · SHADE_BAR · BIRDSEYE · SLOUGH_OFF as a fallback; tenants can extend via <code>POST /quality/defect-catalog</code>). The <code>Hole?</code> checkbox forces 4 pts; otherwise the length-in field drives the chip. <strong>Live grade preview</strong> at the bottom shows what grade the roll <em>would</em> land at if you finalised right now.</li>
+<li><strong>Finalize</strong> — closes the inspection, stamps <code>final_grade</code>, and tags the inventory lot.</li>
+</ol>
+<h3 id="grade-flows-downstream-ls5">10.4 Grade flows downstream (LS5)</h3>
+<p>Once a lot carries a grade, every other surface respects it:</p>
+<ul>
+<li><strong><code>GET /inventory/lots</code></strong> returns <code>loom_state_grade</code> as a top-level field on every <code>LotOut</code> row.</li>
+<li><strong><code>GET /inventory/lots-by-grade?grade=A</code></strong> filters; <strong><code>?only_unrejected=true</code></strong> returns A/B/C + untagged lots (drops REJECT). This is the picker query for cut orders.</li>
+<li><strong><code>/inventory</code> web · Lots tab</strong> — new <strong>Grade</strong> column with a coloured pill (emerald A · lime B · amber C · rose REJECT) plus a grade filter dropdown.</li>
+<li><strong><code>POST /sales/shipments/{id}/ship</code></strong> — when any line points at a REJECT-grade lot, the response is a structured <strong>409 <code>shipment.rejected_lot</code></strong> envelope listing the offending lots. The override <code>?allow_reject_lots=true</code> lets the operator dispatch anyway (vendor returns / scrap shipments).</li>
+</ul>
+<blockquote>
+<p><strong>Tenant onboarding tip.</strong> Loom-state QA is <strong>opt-in</strong>. Tenants that don’t grade any rolls see no behaviour change — no lot carries the tag, the picker filter is a no-op, and the ship guard never fires. Onboarding starts with <code>POST /quality/qc-plans</code> to bind a WEAVING plan, then <code>POST /quality/loom-state/start</code> per roll.</p>
+</blockquote>
+<h3 id="endpoint-summary">10.5 Endpoint summary</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start inspection</td>
+<td><code>POST /quality/loom-state/start</code></td>
+</tr>
+<tr class="even">
+<td>Bulk-add defects</td>
+<td><code>POST /quality/loom-state/{id}/defects</code></td>
+</tr>
+<tr class="odd">
+<td>List defects</td>
+<td><code>GET  /quality/loom-state/{id}/defects</code></td>
+</tr>
+<tr class="even">
+<td>Finalize → grade</td>
+<td><code>POST /quality/loom-state/{id}/finalize</code></td>
+</tr>
+<tr class="odd">
+<td>List inspections</td>
+<td><code>GET  /quality/loom-state?grade=&amp;status=</code></td>
+</tr>
+<tr class="even">
+<td>Defect catalog</td>
+<td><code>GET/POST /quality/defect-catalog</code></td>
+</tr>
+<tr class="odd">
+<td>Lot grade filter</td>
+<td><code>GET  /inventory/lots-by-grade?grade=A</code></td>
+</tr>
+<tr class="even">
+<td>Override REJECT</td>
+<td><code>POST /sales/shipments/{id}/ship?allow_reject_lots=true</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-a-screen-endpoint-map">Appendix A — Screen ↔︎ endpoint map</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Screen</th>
+<th>Primary endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Login</td>
+<td><code>POST /auth/token</code></td>
+</tr>
+<tr class="even">
+<td>Plants</td>
+<td><code>GET/POST /base/plants</code>, <code>…/warehouses</code>, <code>…/org-units</code></td>
+</tr>
+<tr class="odd">
+<td>Work centers</td>
+<td><code>GET/POST /base/work-centers</code></td>
+</tr>
+<tr class="even">
+<td>Products</td>
+<td><code>GET/POST /master/products</code>, <code>…/product-variants</code></td>
+</tr>
+<tr class="odd">
+<td>Partners</td>
+<td><code>GET/POST /partners/customers</code>, <code>…/suppliers</code></td>
+</tr>
+<tr class="even">
+<td>Routings</td>
+<td><code>GET/POST /master/routings</code>, <code>…/routing-operations</code>, <code>…/recipes</code>, <code>…/recipe-steps</code></td>
+</tr>
+<tr class="odd">
+<td>BOMs (B1+B2)</td>
+<td><code>GET/POST /master/boms</code>, <code>…/bom-lines</code>, <code>POST /master/boms/{id}/explode</code>, <code>GET /master/where-used/{variant_id}</code></td>
+</tr>
+<tr class="even">
+<td>Styles (M1)</td>
+<td><code>GET/POST /master/styles</code>, <code>…/style-axes</code>, <code>…/style-axis-values</code>, <code>…/style-skus</code>, <code>POST /master/styles/{id}/explode</code></td>
+</tr>
+<tr class="odd">
+<td>Planning (PCM)</td>
+<td><code>GET /planning/pcm/*</code>, <code>POST /planning/pcm/seed-capacity</code></td>
+</tr>
+<tr class="even">
+<td>Planning (PSM)</td>
+<td><code>GET /planning/psm/*</code>, <code>POST /planning/replan</code>, <code>POST /planning/firm-plans</code></td>
+</tr>
+<tr class="odd">
+<td>Production board</td>
+<td><code>GET /production/orders</code>, <code>…/operations</code>, <code>POST /production/orders/{id}/release</code>, <code>POST /production/operations/complete</code></td>
+</tr>
+<tr class="even">
+<td>Material issues</td>
+<td><code>POST /production/material-issues</code></td>
+</tr>
+<tr class="odd">
+<td>Outputs</td>
+<td><code>POST /production/outputs</code></td>
+</tr>
+<tr class="even">
+<td>Subcontract (SC1+SC2)</td>
+<td><code>POST/GET /production/subcontract-jobs</code>, <code>…/dispatch</code>, <code>…/return</code>, <code>…/close</code>, <code>POST/GET /production/subcontract-rate-cards</code>, <code>POST/GET /production/subcontract-deviations</code></td>
+</tr>
+<tr class="odd">
+<td>Loom-state QA (R6 LS3 + LS4)</td>
+<td><code>POST /quality/loom-state/start</code>, <code>GET/POST /quality/loom-state/{id}/defects</code>, <code>POST /quality/loom-state/{id}/finalize</code>, <code>GET /quality/loom-state?grade=&amp;status=</code>, <code>GET/POST /quality/defect-catalog</code></td>
+</tr>
+<tr class="even">
+<td>Lot grade flow (R6 LS5)</td>
+<td><code>GET /inventory/lots</code> (returns <code>loom_state_grade</code>), <code>GET /inventory/lots-by-grade?grade=&amp;only_unrejected=</code>, <code>POST /sales/shipments/{id}/ship?allow_reject_lots=</code></td>
+</tr>
+<tr class="odd">
+<td>Route CP</td>
+<td><code>GET /production/orders/{id}/route-critical-path</code></td>
+</tr>
+<tr class="even">
+<td>Material flow</td>
+<td><code>GET /production/orders/{id}/material-flow</code></td>
+</tr>
+<tr class="odd">
+<td>Lot lineage</td>
+<td><code>GET /inventory/traceability/{lot_id}</code></td>
+</tr>
+<tr class="even">
+<td>Quality</td>
+<td><code>GET/POST /quality/qc-plans</code>, <code>…/inspections</code>, <code>…/non-conformances</code>, <code>…/capas</code>, <code>…/certificates</code></td>
+</tr>
+<tr class="odd">
+<td>Analytics</td>
+<td><code>POST /analytics/refresh</code>, <code>POST /analytics/kpi/*</code>, <code>POST /analytics/kpi/*/trend</code>, <code>GET /analytics/drill/*</code></td>
+</tr>
+<tr class="even">
+<td>Finance · AR</td>
+<td><code>POST/GET /finance/invoices</code>, <code>POST /finance/invoices/{id}/post</code>, <code>POST/GET /finance/payments</code>, <code>POST /finance/payments/{id}/apply,/post</code>, <code>GET /finance/ar-aging</code>, <code>GET /finance/ar/late-payment-risk/{customer_id}</code></td>
+</tr>
+<tr class="odd">
+<td>Finance · AP</td>
+<td><code>POST/GET /finance/vendor-invoices</code>, <code>POST /finance/vendor-invoices/{id}/post</code>, <code>POST /finance/vendor-invoices/extract</code>, <code>POST/GET /finance/vendor-payments</code>, <code>POST /finance/vendor-payments/{id}/apply,/post</code>, <code>GET /finance/ap-aging</code>, <code>GET /finance/ap/payment-due-forecast</code></td>
+</tr>
+<tr class="even">
+<td>Finance · GL</td>
+<td><code>POST /finance/journal-entries</code>, <code>POST /finance/journal-entries/reverse,/export</code>, <code>GET/POST /finance/posting-periods</code>, <code>POST /finance/posting-periods/soft-close,/hard-close,/reopen</code>, <code>POST /finance/trial-balance</code>, <code>GET/POST /finance/allocation-rules</code>, <code>POST /finance/allocation-rules/{id}/preview,/run</code></td>
+</tr>
+<tr class="odd">
+<td>Sales · Orders (5a.1)</td>
+<td><code>GET/POST /sales/orders</code>, <code>…/order-lines</code>, <code>POST /sales/orders/{id}/confirm</code></td>
+</tr>
+<tr class="even">
+<td>Sales · Pricing (5a.2)</td>
+<td><code>GET/POST /sales/price-lists</code>, <code>…/price-list-entries</code>, <code>POST /sales/resolve-price</code></td>
+</tr>
+<tr class="odd">
+<td>Sales · Credit (5a.3)</td>
+<td><code>GET /sales/customers/{id}/credit-exposure</code>, <code>POST /sales/orders/{id}/confirm {override_credit}</code></td>
+</tr>
+<tr class="even">
+<td>Inventory</td>
+<td><code>GET/POST /inventory/locations</code>, <code>…/lots</code>, <code>GET /inventory/balances</code>, <code>POST /inventory/movements</code>, <code>GET /inventory/traceability/{lot_id}</code>, <code>GET/POST /inventory/traceability-links</code></td>
+</tr>
+<tr class="odd">
+<td>Gate entries (MMI-GRN)</td>
+<td><code>GET/POST /purchasing/gate-entries</code>, <code>POST /purchasing/gate-entries/{id}/{acknowledge,close,cancel}</code></td>
+</tr>
+<tr class="even">
+<td>Goods receipts (MMI-GRN)</td>
+<td><code>GET/POST /purchasing/grns</code>, <code>GET/POST /purchasing/grn-lines</code>, <code>POST /purchasing/grns/{id}/lines/{line}/qa-approve</code></td>
+</tr>
+<tr class="odd">
+<td>Devices</td>
+<td><code>GET /mes/devices</code>, <code>POST /mes/devices/enroll</code>, <code>…/revoke</code>, <code>…/attest</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-b-known-gaps-in-v1.5">Appendix B — Known gaps in v1.5</h2>
+<p>Items that already shipped since v1.0 are crossed out for context:</p>
+<ul>
+<li><del><strong>No</strong> “New MO” form in <code>/production</code></del> — shipped in Phase 3n.</li>
+<li><del><strong>No</strong> invoicing / cash module yet</del> — shipped in Phase 4b/4c/4d.</li>
+<li><del><strong>No</strong> <code>/sales</code> web page yet</del> — shipped in Phase 5a.1 (orders + auto-pricing) and 5a.3 (credit-limit confirm).</li>
+<li><del><strong>No</strong> customer-pricing engine</del> — shipped in Phase 5a.2.</li>
+<li><del><strong>No</strong> multi-level BOM explode</del> — shipped in Phase B2.</li>
+<li><del><strong>No</strong> <code>/inventory</code> page</del> — shipped in Phase 7 (balances + lots + locations + post-movement modal).</li>
+<li><del><strong>No</strong> subcontract costing or QC-on-return</del> — shipped in SC1+SC2 (Section 4.8).</li>
+<li><del><strong>No</strong> loom-state fabric QA (4-point system)</del> — shipped in R6 LS1-LS5 (Section 10).</li>
+<li><del><strong>No</strong> lot-grade flow into pickers / dispatch</del> — shipped in R6 LS5 (Section 10.4).</li>
+<li><strong>Subcontracting web UI</strong> (<code>/subcontracting</code>) — backend complete (Section 4.8); a four-tab page (Jobs / Aging / Rate cards / Deviations) is planned in <strong>SC4</strong>. ITC-04 / GST-57 export in <strong>SC5</strong>.</li>
+<li><strong>Cutting room</strong> (marker · lay · cut · bundle) — design only; build planned in <strong>CR1-CR8</strong> in <code>docs/design/textile_modules.md</code>.</li>
+<li><strong>Vision QC + voice-reported defect logging</strong> — V2D-AID v2 capabilities; loom-state QA (LS1-LS5) is V2D-AID v1.</li>
+<li><strong>Shipment creation</strong> — API-only; no <code>/shipments</code> web view yet.</li>
+<li><strong>No</strong> procurement web — PR/RFQ/PO/GRN are CRUD endpoints only.</li>
+<li><strong>No</strong> allocation-rule create/edit form on <code>/finance</code> — rules are POSTed via the API (the GL allocations panel only displays
+<ul>
+<li>previews + runs).</li>
+</ul></li>
+<li><strong>No</strong> WebSocket push — production polls every 8 s; finance every 15 s; trial balance every 60 s.</li>
+<li><strong>OP_START</strong> logs are not yet written by the MES capture path; the route-critical-path drawer derives op-start times from the prior op’s <code>OP_END</code> and documents the approximation in the service docstring.</li>
+<li><strong>OCR adapter</strong> is a heuristic stub (50% confidence by design) — Phase 4i swaps in a real provider.</li>
+<li><strong>HRM and AID suites</strong> — surfaced as “Coming soon” tiles on the Dashboard. HRM has a backend module today; AID is greenfield (R6).</li>
+</ul>
+<hr />
+<h2 id="appendix-c-api-versioning-suite-prefixed-paths-r3">Appendix C — API versioning &amp; suite-prefixed paths (R3)</h2>
+<p>Every endpoint in the API is reachable at <strong>two equivalent URLs</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Module path (legacy)</th>
+<th>Suite-prefixed alias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /api/v1/production/orders</code></td>
+<td><code>POST /api/v1/ppq/production/orders</code></td>
+</tr>
+<tr class="even">
+<td><code>GET  /api/v1/inventory/balances</code></td>
+<td><code>GET  /api/v1/mmi/inventory/balances</code></td>
+</tr>
+<tr class="odd">
+<td><code>POST /api/v1/finance/invoices</code></td>
+<td><code>POST /api/v1/anc/finance/invoices</code></td>
+</tr>
+<tr class="even">
+<td><code>GET  /api/v1/sales/orders</code></td>
+<td><code>GET  /api/v1/snm/sales/orders</code></td>
+</tr>
+<tr class="odd">
+<td><code>GET  /api/v1/analytics/kpis</code></td>
+<td><code>GET  /api/v1/aai/analytics/kpis</code></td>
+</tr>
+<tr class="even">
+<td><code>POST /api/v1/quality/loom-state/start</code></td>
+<td><code>POST /api/v1/aid/quality/loom-state/start</code></td>
+</tr>
+<tr class="odd">
+<td><code>GET  /api/v1/inventory/lots-by-grade</code></td>
+<td><code>GET  /api/v1/aid/inventory/lots-by-grade</code> <em>(also <code>/mmi/inventory/...</code>)</em></td>
+</tr>
+</tbody>
+</table>
+<p>Lower-case suite codes are the SKU code with <code>V2D-</code> dropped: <code>ppq</code>, <code>mmi</code>, <code>anc</code>, <code>hrm</code>, <code>snm</code>, <code>aai</code>, <code>aid</code>. Both paths invoke the <strong>same handler</strong> with the same auth, tenant scoping, and rate-limit behaviour — pick whichever reads better in your client.</p>
+<p>The legacy <code>/api/v1/&lt;module&gt;/...</code> paths are kept indefinitely. See <code>docs/api_versioning.md</code> for the full convention.</p>
+<hr />
+<p><em>End of manual · v1.4 · 2026-05-10</em></p>
+</body>
+</html>

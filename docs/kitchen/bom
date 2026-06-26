@@ -1,0 +1,413 @@
+{
+  "breakfast_tiffin_individual_items_100_pax": {
+    "description": "Bill of Materials scaled for 100 full portions of each individual breakfast item independently, including their respective mandatory accompaniments.",
+    "items": [
+      {
+        "item_name": "Idli (Plates of 2-3 pieces per person)",
+        "accompaniments": [
+          "Tiffin Sambar",
+          "Coconut Chutney"
+        ],
+        "bill_of_materials": [
+          {
+            "ingredient": "Idli Rice",
+            "quantity": "6.5 kg",
+            "purpose_allocation": "Idli batter base"
+          },
+          {
+            "ingredient": "Urad Dal (Whole Gota)",
+            "quantity": "1.75 kg",
+            "purpose_allocation": "Idli batter binding and fluffiness"
+          },
+          {
+            "ingredient": "Toor Dal",
+            "quantity": "2.5 kg",
+            "purpose_allocation": "Tiffin Sambar base"
+          },
+          {
+            "ingredient": "Grated Coconut",
+            "quantity": "20 Nos (approx. 3 kg)",
+            "purpose_allocation": "Coconut Chutney base"
+          },
+          {
+            "ingredient": "Potukadalai (Fried Gram)",
+            "quantity": "0.75 kg",
+            "purpose_allocation": "Chutney binding"
+          },
+          {
+            "ingredient": "Sambar Onions (Shallots)",
+            "quantity": "1.5 kg",
+            "purpose_allocation": "Sambar flavor profiling"
+          },
+          {
+            "ingredient": "Tomatoes",
+            "quantity": "2.0 kg",
+            "purpose_allocation": "Sambar acidity and body"
+          },
+          {
+            "ingredient": "Refined Sunflower Oil",
+            "quantity": "1.5 Liters",
+            "purpose_allocation": "Tempering for sambar and chutney, greasing idli plates"
+          },
+          {
+            "ingredient": "Green Chilies",
+            "quantity": "0.75 kg",
+            "purpose_allocation": "Chutney and Sambar heat"
+          },
+          {
+            "ingredient": "Spices & Herbs (Mustard, Curry Leaves, Coriander, Asafetida)",
+            "quantity": "As required for bulk tempering",
+            "purpose_allocation": "General seasoning"
+          }
+        ]
+      },
+      {
+        "item_name": "Medu Vada (2 pieces per person)",
+        "accompaniments": [
+          "Tiffin Sambar",
+          "Coconut Chutney"
+        ],
+        "bill_of_materials": [
+          {
+            "ingredient": "Urad Dal (Whole Gota)",
+            "quantity": "6.0 kg",
+            "purpose_allocation": "Vada batter (requires high-density grinding)"
+          },
+          {
+            "ingredient": "Refined Sunflower Oil",
+            "quantity": "7.0 Liters",
+            "purpose_allocation": "Deep frying deep pool consumption & turnover wastage"
+          },
+          {
+            "ingredient": "Onions",
+            "quantity": "1.5 kg",
+            "purpose_allocation": "Finely chopped for batter mix"
+          },
+          {
+            "ingredient": "Green Chilies",
+            "quantity": "0.5 kg",
+            "purpose_allocation": "Finely chopped for batter mix"
+          },
+          {
+            "ingredient": "Ginger",
+            "quantity": "0.4 kg",
+            "purpose_allocation": "Finely chopped for batter mix"
+          },
+          {
+            "ingredient": "Black Peppercorns & Cumin",
+            "quantity": "150g each",
+            "purpose_allocation": "Whole spices crushed into batter"
+          },
+          {
+            "ingredient": "Curry Leaves & Coriander",
+            "quantity": "5 Bunches each",
+            "purpose_allocation": "Batter aromatics"
+          },
+          {
+            "ingredient": "Toor Dal",
+            "quantity": "2.5 kg",
+            "purpose_allocation": "Tiffin Sambar base"
+          },
+          {
+            "ingredient": "Grated Coconut",
+            "quantity": "20 Nos (approx. 3 kg)",
+            "purpose_allocation": "Coconut Chutney base"
+          }
+        ]
+      },
+      {
+        "item_name": "Ghee Masala Dosa (1 large restaurant-style dosa per person)",
+        "accompaniments": [
+          "Potato Masala (Aloo Sabzi)",
+          "Tiffin Sambar",
+          "Coconut Chutney",
+          "Kara Chutney (Red Chutney)"
+        ],
+        "bill_of_materials": [
+          {
+            "ingredient": "Idli Rice",
+            "quantity": "5.5 kg",
+            "purpose_allocation": "Dosa batter body"
+          },
+          {
+            "ingredient": "Raw Rice (Sona Masuri)",
+            "quantity": "1.5 kg",
+            "purpose_allocation": "Added to batter for crispness"
+          },
+          {
+            "ingredient": "Urad Dal (Whole Gota)",
+            "quantity": "1.75 kg",
+            "purpose_allocation": "Batter fermentation and structure"
+          },
+          {
+            "ingredient": "Chana Dal",
+            "quantity": "0.5 kg",
+            "purpose_allocation": "Soaked with rice for hotel golden color"
+          },
+          {
+            "ingredient": "Fenugreek Seeds (Methi)",
+            "quantity": "250g",
+            "purpose_allocation": "Aroma and crisp texture formulation"
+          },
+          {
+            "ingredient": "Potatoes",
+            "quantity": "8.0 kg",
+            "purpose_allocation": "Aloo Masala stuffing filling"
+          },
+          {
+            "ingredient": "Onions",
+            "quantity": "6.0 kg",
+            "purpose_allocation": "Potato Masala (4kg) + Kara Chutney base (2kg)"
+          },
+          {
+            "ingredient": "Tomatoes",
+            "quantity": "2.0 kg",
+            "purpose_allocation": "Kara Chutney base"
+          },
+          {
+            "ingredient": "Premium Ghee",
+            "quantity": "3.5 Liters",
+            "purpose_allocation": "Tawa roasting (approx 30-35ml per dosa for premium style)"
+          },
+          {
+            "ingredient": "Dry Red Chilies (Guntur & Byadagi mix)",
+            "quantity": "0.5 kg",
+            "purpose_allocation": "Kara Chutney deep red profile"
+          },
+          {
+            "ingredient": "Toor Dal",
+            "quantity": "2.5 kg",
+            "purpose_allocation": "Tiffin Sambar base"
+          },
+          {
+            "ingredient": "Grated Coconut",
+            "quantity": "20 Nos",
+            "purpose_allocation": "Coconut Chutney base"
+          }
+        ]
+      },
+      {
+        "item_name": "Ghee Pongal (Standard breakfast bowl serving)",
+        "accompaniments": [
+          "Tiffin Sambar",
+          "Coconut Chutney"
+        ],
+        "bill_of_materials": [
+          {
+            "ingredient": "Raw Rice (Sona Masuri)",
+            "quantity": "6.0 kg",
+            "purpose_allocation": "Pongal grain structure"
+          },
+          {
+            "ingredient": "Moong Dal (Split yellow)",
+            "quantity": "4.0 kg",
+            "purpose_allocation": "Lentil creaminess component"
+          },
+          {
+            "ingredient": "Premium Ghee",
+            "quantity": "2.5 Liters",
+            "purpose_allocation": "Main cooking fat, rendering cashew and spices"
+          },
+          {
+            "ingredient": "Cashew Nuts (Whole/Split)",
+            "quantity": "0.75 kg",
+            "purpose_allocation": "Premium hotel rich garnish texture"
+          },
+          {
+            "ingredient": "Black Peppercorns",
+            "quantity": "250g",
+            "purpose_allocation": "Whole seasoning cracked"
+          },
+          {
+            "ingredient": "Cumin Seeds (Jeera)",
+            "quantity": "300g",
+            "purpose_allocation": "Tempering aroma base"
+          },
+          {
+            "ingredient": "Ginger",
+            "quantity": "0.6 kg",
+            "purpose_allocation": "Finely crushed internal seasoning"
+          },
+          {
+            "ingredient": "Curry Leaves",
+            "quantity": "8 Bunches",
+            "purpose_allocation": "Tempering component"
+          },
+          {
+            "ingredient": "Toor Dal",
+            "quantity": "2.5 kg",
+            "purpose_allocation": "Tiffin Sambar base"
+          },
+          {
+            "ingredient": "Grated Coconut",
+            "quantity": "20 Nos",
+            "purpose_allocation": "Coconut Chutney base"
+          }
+        ]
+      },
+      {
+        "item_name": "Rava Kichadi (Vegetable loaded semolina scoop)",
+        "accompaniments": [
+          "Tiffin Sambar",
+          "Coconut Chutney"
+        ],
+        "bill_of_materials": [
+          {
+            "ingredient": "Bombay Rava (Sooji/Semolina)",
+            "quantity": "7.0 kg",
+            "purpose_allocation": "Kichadi roasted grain base"
+          },
+          {
+            "ingredient": "Mixed Vegetables (Carrot, Beans, Peas)",
+            "quantity": "5.0 kg",
+            "purpose_allocation": "Diced vegetable inclusions"
+          },
+          {
+            "ingredient": "Onions",
+            "quantity": "3.5 kg",
+            "purpose_allocation": "Sautéing base matrix"
+          },
+          {
+            "ingredient": "Tomatoes",
+            "quantity": "1.5 kg",
+            "purpose_allocation": "Soft moisture and acidity profiling"
+          },
+          {
+            "ingredient": "Refined Sunflower Oil",
+            "quantity": "3.0 Liters",
+            "purpose_allocation": "Primary roasting medium"
+          },
+          {
+            "ingredient": "Premium Ghee",
+            "quantity": "1.0 Liter",
+            "purpose_allocation": "Finishing touch glossy polish"
+          },
+          {
+            "ingredient": "Green Chilies",
+            "quantity": "0.6 kg",
+            "purpose_allocation": "Sautéed heat dynamic"
+          },
+          {
+            "ingredient": "Ginger",
+            "quantity": "0.5 kg",
+            "purpose_allocation": "Finely minced digestive spice"
+          },
+          {
+            "ingredient": "Cashew Nuts",
+            "quantity": "0.4 kg",
+            "purpose_allocation": "Hotel-style premium golden crunch garnish"
+          },
+          {
+            "ingredient": "Toor Dal",
+            "quantity": "2.5 kg",
+            "purpose_allocation": "Tiffin Sambar base"
+          },
+          {
+            "ingredient": "Grated Coconut",
+            "quantity": "20 Nos",
+            "purpose_allocation": "Coconut Chutney base"
+          }
+        ]
+      }
+    ]
+  },
+  "grand_lunch_meals_menu_100_pax": {
+    "menu_description": "Assumes a classic multi-course South Indian restaurant meal: White Rice, Sambar, Rasam, Kara Kuzhambu/Vatha Kuzhambu, Kootu, Poriyal, Curd, Appalam, and a classic Payasam.",
+    "bill_of_materials": [
+      {
+        "ingredient": "Boiled Rice (Ponni/Sona Masuri)",
+        "quantity": "15.0 kg",
+        "purpose_allocation": "Main serving (approx. 150g raw weight per person)"
+      },
+      {
+        "ingredient": "Toor Dal",
+        "quantity": "6.0 kg",
+        "purpose_allocation": "Main Sambar (4.5 kg) + Rasam (0.5 kg) + Paruppu/Ney (1.0 kg)"
+      },
+      {
+        "ingredient": "Chana Dal / Moong Dal",
+        "quantity": "2.0 kg",
+        "purpose_allocation": "For Kootu varieties and tempering"
+      },
+      {
+        "ingredient": "Sambar Onions (Shallots)",
+        "quantity": "4.0 kg",
+        "purpose_allocation": "Thick, restaurant-style hotel Sambar"
+      },
+      {
+        "ingredient": "Tomatoes",
+        "quantity": "5.0 kg",
+        "purpose_allocation": "Sambar, Rasam, and Kara Kuzhambu base"
+      },
+      {
+        "ingredient": "Mixed Vegetables",
+        "quantity": "8.0 kg",
+        "purpose_allocation": "Drumstick, Pumpkin, Carrot, Radish (for Sambar/Kuzhambu)"
+      },
+      {
+        "ingredient": "Poriyal Vegetable (Gourd/Beans/Cabbage)",
+        "quantity": "10.0 kg",
+        "purpose_allocation": "Single variety or split into two choices (5kg + 5kg)"
+      },
+      {
+        "ingredient": "Kootu Vegetable (Chow-Chow/Ash Gourd)",
+        "quantity": "6.0 kg",
+        "purpose_allocation": "Thick coconut-lentil side dish"
+      },
+      {
+        "ingredient": "Grated Coconut",
+        "quantity": "30 Nos (approx. 4.5 kg)",
+        "purpose_allocation": "Poriyal topping and Kootu paste base"
+      },
+      {
+        "ingredient": "Tamarind (Old/Aged)",
+        "quantity": "2.5 kg",
+        "purpose_allocation": "Sambar, Rasam, and Vatha Kuzhambu intensity"
+      },
+      {
+        "ingredient": "Refined Sunflower Oil",
+        "quantity": "5.0 Liters",
+        "purpose_allocation": "Frying Appalam, Poriyal tempering, Kuzhambu"
+      },
+      {
+        "ingredient": "Ghee",
+        "quantity": "1.0 Liter",
+        "purpose_allocation": "Serving with hot rice/dal and Payasam"
+      },
+      {
+        "ingredient": "Thick Curd (Yogurt)",
+        "quantity": "15.0 Liters",
+        "purpose_allocation": "Curd Rice / Final course serving"
+      },
+      {
+        "ingredient": "Appalam (Papadums)",
+        "quantity": "120 Nos",
+        "purpose_allocation": "100 + 20 buffer for breakages"
+      },
+      {
+        "ingredient": "Jaggery / Sugar",
+        "quantity": "3.5 kg",
+        "purpose_allocation": "Elaneer/Payasam sweet course"
+      },
+      {
+        "ingredient": "Vermicelli / Semiya",
+        "quantity": "2.0 kg",
+        "purpose_allocation": "If making Semiya Payasam"
+      },
+      {
+        "ingredient": "Milk (Full Cream)",
+        "quantity": "8.0 Liters",
+        "purpose_allocation": "Payasam base"
+      },
+      {
+        "ingredient": "Spices (Mustard, Cumin, Pepper, Asafetida)",
+        "quantity": "500g each",
+        "purpose_allocation": "Total kitchen pantry utilization"
+      }
+    ]
+  },
+  "execution_parameters": {
+    "wastage_buffer_included": "10-12%",
+    "scaling_note": "If deploying multiple breakfast options simultaneously on a buffet, apply a 0.40x coefficient multiplier across individual item BoMs to prevent high overproduction overhead."
+  }
+}

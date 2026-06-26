@@ -1,0 +1,111 @@
+name: voice2data
+description: "Voice2Data — shop-floor data capture for V2D ERP."
+publish_to: "none"
+version: 1.8.0+10
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management — Riverpod 2 keeps providers explicit and avoids
+  # the BuildContext gymnastics of provider/InheritedWidget chains.
+  flutter_riverpod: ^2.5.1
+
+  # HTTP client + retry interceptor.
+  dio: ^5.7.0
+  dio_smart_retry: ^7.0.1
+
+  # Routing.
+  go_router: ^14.6.2
+
+  # Persistence.
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.3.3
+  sqflite: ^2.4.1
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  # Share / save downloaded files (xlsx stock report) via the OS sheet.
+  share_plus: ^10.1.4
+
+  # App version / build number for the About screen.
+  package_info_plus: ^8.1.0
+
+  # i18n.
+  intl: ^0.20.2
+
+  # QR scanning + camera.
+  mobile_scanner: ^6.0.7
+  camera: ^0.11.1
+
+  # Phase MMI-GRN-OCR — capture invoice / packing-list photos
+  # from gallery or camera for upload to /purchasing/grn/ocr-scan.
+  image_picker: ^1.1.2
+
+  # Voice capture (records audio; Gemini transcribes server-side).
+  # Pinned >=6.x because 5.x resolves the broken record_linux 0.7.2
+  # whose RecordLinux class doesn't satisfy its platform interface
+  # (causing kernel_snapshot_program to fail on android builds).
+  record: ^6.0.0
+  permission_handler: ^11.3.1
+
+  # Phase MMI-VOICE2 — on-device STT for the inventory voice screen
+  # (en + ta). Sends the final transcript to /inventory/voice/parse.
+  speech_to_text: ^7.0.0
+
+  # Connectivity for the offline-queue retry loop.
+  connectivity_plus: ^6.1.0
+
+  # Branding.
+  flutter_native_splash: ^2.4.3
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  # Generates the Android + iOS launcher icons from the V2D logo
+  # (config in the `flutter_launcher_icons:` block below).
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  # i18n strings live in lib/l10n/*.arb but the canonical runtime
+  # API is the hand-written companion at lib/i18n/app_localizations.
+  # dart — non-null on .of(context), unlike the codegen variant.
+  # The codebase's call sites depend on the non-null contract; we
+  # keep gen_l10n disabled so a build doesn't silently swap APIs.
+  # If you want the codegen path back, flip to true AND audit every
+  # call site for unchecked-null-access errors first (currently 38
+  # would surface).
+  generate: false
+  assets:
+    - assets/branding/
+
+flutter_native_splash:
+  color: "#1f2272"
+  image: assets/branding/splash_logo.png
+  android_12:
+    color: "#1f2272"
+    image: assets/branding/splash_logo.png
+
+# Launcher icon — derived from assets/v2d-logo.png, composited onto a
+# square brand-indigo canvas (the raw logo is landscape + transparent,
+# which doesn't make a valid square app icon). Regenerate with:
+#   cd mobile && dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/branding/launcher_icon.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  # Android adaptive icon: indigo background + the logo as foreground
+  # (kept inside the ~66% safe zone so the OS mask doesn't clip it).
+  adaptive_icon_background: "#1f2272"
+  adaptive_icon_foreground: "assets/branding/launcher_icon_foreground.png"
