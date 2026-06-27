@@ -33,6 +33,12 @@ class ProductIn(_Base):
     usable_as_sales: bool | None = None
     usable_as_raw_material: bool | None = None
     usable_as_wastage: bool | None = None
+    # V2D-CHM — chemical physical-property master (all optional).
+    chemical_class: str | None = None
+    specific_gravity: Decimal | None = None
+    viscosity_target_cps: int | None = None
+    ph_target_min: Decimal | None = None
+    ph_target_max: Decimal | None = None
 
 
 class ProductOut(ProductIn):

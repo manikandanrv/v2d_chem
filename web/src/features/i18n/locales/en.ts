@@ -55,6 +55,15 @@ export default {
     boms: "BOMs",
     loomState: "Loom-state QA",
     comingSoon: "Coming soon",
+    chemicals: "Specialty Chemicals",
+    formulations: "Formulations",
+    batchOrders: "Batch orders",
+    qaRelease: "QA release & COA",
+    regulatory: "Regulatory docs",
+    techService: "Technical service",
+    lab: "Lab & experiments",
+    aiInbox: "AI inbox",
+    chemAnalytics: "Chemical analytics",
   },
   suites: {
     PPQ: { short: "Production & Quality", summary: "MO lifecycle, MRP, MES, QC, maintenance, BoM/routing." },
@@ -64,6 +73,7 @@ export default {
     SNM: { short: "Sales & Merchandising", summary: "SO, styles, specs, pricing, customers." },
     AAI: { short: "Analytics & AI", summary: "KPI tiles, drill-downs, voice capture, doc search." },
     AID: { short: "AI Defect Management", summary: "Loom-state QA, vision QC, anomaly detection." },
+    CHM: { short: "Specialty Chemicals", summary: "Formulation, batch, QA release, COA, SDS/TDS, lab." },
   },
   auth: {
     title: "Sign in",

@@ -142,6 +142,27 @@ def ship_shipment(
         if rejected:
             raise RejectedLotShipError(rejected)
 
+    # V2D-CHM — QA-release gate. A chemical lot that has a QA-release
+    # record cannot ship until that release is APPROVED. Lots with no
+    # release row (non-chemical / open-mode) are unaffected. Additive
+    # and lazily imported so the sales module has no hard CHM dependency.
+    from app.modules.qa_release import service as qar_service
+
+    blocked: list[str] = []
+    for line in lines:
+        if line.lot_id is None:
+            continue
+        result = qar_service.lot_shippable(session, tenant_id=tenant_id, lot_id=line.lot_id)
+        if not result["shippable"]:
+            lot = session.get(IM.Lot, line.lot_id)
+            code = lot.code if lot is not None else str(line.lot_id)
+            blocked.append(f"{code} ({result['release_status']})")
+    if blocked:
+        raise ValueError(
+            "QA release not approved for: " + ", ".join(blocked)
+            + ". Approve the QA release before shipping."
+        )
+
     txn_ids: list[UUID] = []
 
     for line in lines:

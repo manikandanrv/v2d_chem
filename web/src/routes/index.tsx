@@ -22,6 +22,16 @@ import { PlatformAuditPage } from "@/pages/platform/AuditPage";
 import { TenantDetailPage } from "@/pages/platform/TenantDetailPage";
 import { TenantsPage } from "@/pages/platform/TenantsPage";
 import { LoomStatePage } from "@/pages/aid/LoomStatePage";
+import { FormulationsPage } from "@/pages/chem/FormulationsPage";
+import { BatchOrdersPage } from "@/pages/chem/BatchOrdersPage";
+import { QaReleasePage } from "@/pages/chem/QaReleasePage";
+import { AiInboxPage } from "@/pages/chem/AiInboxPage";
+import {
+  RegulatoryPage,
+  TechServicePage,
+  LabPage,
+  ChemAnalyticsPage,
+} from "@/pages/chem/ChemPlaceholders";
 import { AnalyticsPage } from "@/pages/AnalyticsPage";
 import { BomsPage } from "@/pages/BomsPage";
 import { DashboardPage } from "@/pages/DashboardPage";
@@ -272,6 +282,32 @@ const loomStateRoute = createRoute({
   component: LoomStatePage,
 });
 
+// V2D-CHM — Specialty Chemicals edition (Goulston).
+const chemFormulationsRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/formulations", component: FormulationsPage,
+});
+const chemBatchOrdersRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/batch-orders", component: BatchOrdersPage,
+});
+const chemQaReleaseRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/qa-release", component: QaReleasePage,
+});
+const chemRegulatoryRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/regulatory", component: RegulatoryPage,
+});
+const chemTechServiceRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/tech-service", component: TechServicePage,
+});
+const chemLabRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/lab", component: LabPage,
+});
+const chemAnalyticsRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/analytics", component: ChemAnalyticsPage,
+});
+const chemAiInboxRoute = createRoute({
+  getParentRoute: () => shellRoute, path: "/chem/ai-inbox", component: AiInboxPage,
+});
+
 // IAM-4 — Tenant admin pages.
 const adminUsersRoute = createRoute({
   getParentRoute: () => shellRoute, path: "/admin/users", component: UsersPage,
@@ -344,6 +380,14 @@ const routeTree = rootRoute.addChildren([
     financeRoute,
     inventoryRoute,
     loomStateRoute,
+    chemFormulationsRoute,
+    chemBatchOrdersRoute,
+    chemQaReleaseRoute,
+    chemRegulatoryRoute,
+    chemTechServiceRoute,
+    chemLabRoute,
+    chemAnalyticsRoute,
+    chemAiInboxRoute,
     adminUsersRoute,
     adminGroupsRoute,
     adminRolesRoute,

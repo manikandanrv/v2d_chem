@@ -47,6 +47,14 @@ V2D_SCHEMAS = [
     "analytics",
     "ai",
     "cutting",
+    # V2D-CHM — Specialty Chemicals edition (Goulston).
+    "formulation",
+    "batch",
+    "qa_release",
+    "regulatory",
+    "cts",
+    "lab",
+    "chem_ai",
 ]
 
 

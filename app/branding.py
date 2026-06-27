@@ -32,6 +32,7 @@ class Suite(str, Enum):
     SNM = "V2D-SNM"
     AAI = "V2D-AAI"
     AID = "V2D-AID"
+    CHM = "V2D-CHM"
 
 
 @dataclass(frozen=True)
@@ -120,6 +121,24 @@ SUITES: dict[Suite, SuiteSpec] = {
         modules=("quality",),
         available=True,
     ),
+    Suite.CHM: SuiteSpec(
+        code=Suite.CHM,
+        name="Specialty Chemicals",
+        summary="Goulston specialty-chemical edition: formulation lifecycle, "
+        "controlled batch manufacturing, QA release & COA, regulatory document "
+        "control (SDS/TDS), customer technical service, and the laboratory / "
+        "experimentation (application-development) workbench.",
+        modules=(
+            "formulation",
+            "batch",
+            "qa_release",
+            "regulatory",
+            "cts",
+            "lab",
+            "chem_ai",
+        ),
+        available=True,
+    ),
 }
 
 
@@ -148,6 +167,18 @@ def suite_for_module(module_name: str) -> Suite:
         "sales": Suite.SNM,
         "analytics": Suite.AAI,
         "ai": Suite.AAI,
+        # V2D-CHM — Specialty Chemicals edition (Goulston). Both the
+        # Python module names and the hyphenated URL path heads map to
+        # the suite so the license gate resolves either form.
+        "formulation": Suite.CHM,
+        "batch": Suite.CHM,
+        "qa_release": Suite.CHM,
+        "qa-release": Suite.CHM,
+        "regulatory": Suite.CHM,
+        "cts": Suite.CHM,
+        "lab": Suite.CHM,
+        "chem_ai": Suite.CHM,
+        "chem-ai": Suite.CHM,
     }
     return primary_owner.get(module_name, Suite.ERP)
 

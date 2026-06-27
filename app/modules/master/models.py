@@ -126,6 +126,16 @@ class Product(Base, TenantMixin, TimestampMixin):
     # Phase MMI-SRM — "Primary used at" department. See ``USAGE_AREAS``;
     # nullable because most pre-SRM items have no department tag.
     usage_area: Mapped[str | None] = mapped_column(String(32))
+    # V2D-CHM (Phase C0) — chemical physical-property master. Treats a
+    # specialty-chemical item as a chemical entity with dynamic physical
+    # properties (AI-version gap doc): drives the volumetric↔weight (SG)
+    # conversion engine, QC spec anchoring and SDS/TDS metadata. All
+    # nullable so non-chemical items are unaffected.
+    chemical_class: Mapped[str | None] = mapped_column(String(100))
+    specific_gravity: Mapped[Decimal | None] = mapped_column(Numeric(8, 4))
+    viscosity_target_cps: Mapped[int | None] = mapped_column(Integer)
+    ph_target_min: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+    ph_target_max: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
 
 
 class ProductAttribute(Base, TenantMixin, TimestampMixin):

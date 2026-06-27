@@ -162,7 +162,8 @@ def test_business_types_catalog(authed):
     assert r.status_code == 200, r.text
     body = r.json()
     codes = {o["code"] for o in body["selectable"]}
-    assert codes == {"textile", "fishnet", "kitchen"}
+    # V2D-CHM adds the "chemical" vertical alongside the original three.
+    assert codes == {"textile", "fishnet", "kitchen", "chemical"}
     assert "common" in body["domains"]
     # The conftest tenant is open-mode.
     assert body["open_mode"] is True

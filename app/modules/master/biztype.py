@@ -41,16 +41,21 @@ from app.modules.inventory.models import ItemCategory
 
 # ``common`` is implicit — every tenant gets it and it can't be
 # deselected. The three below are what a tenant actually picks.
-SELECTABLE_BUSINESS_TYPES: tuple[str, ...] = ("textile", "fishnet", "kitchen")
+SELECTABLE_BUSINESS_TYPES: tuple[str, ...] = (
+    "textile", "fishnet", "kitchen", "chemical",
+)
 
 # Full domain set including the always-on ``common`` bucket.
-BUSINESS_DOMAINS: tuple[str, ...] = ("textile", "fishnet", "kitchen", "common")
+BUSINESS_DOMAINS: tuple[str, ...] = (
+    "textile", "fishnet", "kitchen", "chemical", "common",
+)
 
 # Human labels for the web/mobile pickers + the catalog endpoint.
 BUSINESS_TYPE_LABELS: dict[str, str] = {
     "textile": "Textile Manufacturing",
     "fishnet": "Fishnet / Twine Manufacturing",
     "kitchen": "Kitchen (Restaurant / Hostel / Canteen)",
+    "chemical": "Specialty Chemicals Manufacturing",
     "common": "Common (always enabled)",
 }
 
@@ -98,6 +103,17 @@ _CATEGORY_SEED: dict[str, list[tuple[str, str, str, str]]] = {
         ("GROCERY",       "Grocery / Provisions",    "MANUAL",    "FEFO"),
         ("CONSUMABLE",    "Consumables",             "MANUAL",    "FIFO"),
         ("LPG",           "LPG / Cooking Gas",       "MANUAL",    "FIFO"),
+    ],
+    # V2D-CHM — Goulston specialty-chemical vertical. Raw chemicals,
+    # in-process intermediates, and formulated finished goods all default
+    # to FEFO (expiry/retest-driven) per the chemical-inventory rewiring;
+    # lab reagents and packaging are FIFO.
+    "chemical": [
+        ("RAW_CHEM",      "Raw Chemicals",           "MANUAL", "FEFO"),
+        ("INTERMEDIATE",  "In-Process Intermediate", "MANUAL", "FEFO"),
+        ("FORMULATED_FG", "Formulated Finished Good","MANUAL", "FEFO"),
+        ("CHEM_PACKAGING","Chemical Packaging",      "MANUAL", "FIFO"),
+        ("LAB_REAGENT",   "Laboratory Reagent",      "MANUAL", "FIFO"),
     ],
     "common": [
         ("GEN_CONSUM",    "General Consumables",     "MANUAL", "FIFO"),

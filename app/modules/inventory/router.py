@@ -1366,3 +1366,67 @@ def trace(lot_id: UUID, direction: str = "BACKWARD", max_depth: int = 10, scope=
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+# ---------------------------------------------------------------------------
+# V2D-CHM — volumetric↔weight (SG) conversion engine.
+# ---------------------------------------------------------------------------
+from pydantic import BaseModel as _ChemBaseModel, ConfigDict as _ChemConfigDict  # noqa: E402
+
+from app.modules.inventory import chem_conversion as chem_conv  # noqa: E402
+
+
+class ChemConvertIn(_ChemBaseModel):
+    model_config = _ChemConfigDict(extra="forbid")
+    volume: Decimal
+    unit: str = "GAL"
+    specific_gravity: Decimal | None = None
+    product_variant_id: UUID | None = None
+    lot_id: UUID | None = None
+    temperature_c: Decimal | None = None
+    expansion_coeff_per_c: Decimal | None = None
+    reference_temperature_c: Decimal | None = None
+    expected_kg: Decimal | None = None
+    context: str | None = None
+
+
+class ChemConvertOut(_ChemBaseModel):
+    model_config = _ChemConfigDict(from_attributes=True)
+    id: UUID
+    entered_qty: Decimal
+    entered_unit: str
+    specific_gravity: Decimal
+    converted_kg: Decimal
+    has_variance: bool
+    variance_pct: Decimal | None
+
+
+@router.post("/chem-convert", response_model=ChemConvertOut, status_code=201, tags=["inventory.chem"])
+def chem_convert(body: ChemConvertIn, scope=Depends(get_scoped_session)):
+    db, principal = scope
+    try:
+        return chem_conv.convert_and_log(
+            db, tenant_id=principal.tenant_id,
+            volume=body.volume, unit=body.unit,
+            specific_gravity=body.specific_gravity,
+            product_variant_id=body.product_variant_id,
+            lot_id=body.lot_id, temperature_c=body.temperature_c,
+            expansion_coeff_per_c=body.expansion_coeff_per_c,
+            reference_temperature_c=body.reference_temperature_c,
+            expected_kg=body.expected_kg, context=body.context,
+        )
+    except NotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e)) from e
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@router.get("/chem-conversion-logs", response_model=list[ChemConvertOut], tags=["inventory.chem"])
+def chem_conversion_logs(scope=Depends(get_scoped_session)):
+    db, principal = scope
+    return list(db.execute(
+        select(M.ChemConversionLog)
+        .where(M.ChemConversionLog.tenant_id == principal.tenant_id)
+        .order_by(M.ChemConversionLog.created_at.desc())
+        .limit(200)
+    ).scalars().all())

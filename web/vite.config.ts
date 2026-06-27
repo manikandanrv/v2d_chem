@@ -17,7 +17,9 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "http://157.15.203.104:8000",
+        // Override with VITE_PROXY_TARGET for local dev / e2e
+        // (e.g. VITE_PROXY_TARGET=http://localhost:8000 npm run dev).
+        target: process.env.VITE_PROXY_TARGET || "http://157.15.203.104:8000",
         changeOrigin: true,
       },
     },

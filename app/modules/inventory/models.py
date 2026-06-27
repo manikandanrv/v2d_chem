@@ -19,6 +19,7 @@ from sqlalchemy import (
     JSON,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Enum as SAEnum,
     ForeignKey,
@@ -121,6 +122,116 @@ class Lot(Base, TenantMixin, TimestampMixin):
     shade: Mapped[str | None] = mapped_column(String(64))
     is_quarantined: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     attributes: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    # ------------------------------------------------------------------
+    # V2D-CHM (Phase C0) — chemical lot controls. Nullable so textile /
+    # kitchen / fishnet lots are unaffected; populated for chemical lots
+    # to drive FEFO allocation, quarantine/release, expiry & retest, and
+    # hazardous-storage zoning.
+    # ------------------------------------------------------------------
+    manufactured_at: Mapped[Date | None] = mapped_column(Date)
+    expiry_date: Mapped[Date | None] = mapped_column(Date)
+    retest_date: Mapped[Date | None] = mapped_column(Date)
+    hazard_class: Mapped[str | None] = mapped_column(String(32))
+    storage_condition: Mapped[str | None] = mapped_column(String(64))
+    lot_status: Mapped[str] = mapped_column(
+        SAEnum(
+            "RELEASED", "QUARANTINE", "BLOCKED", "EXPIRED",
+            "RETEST_DUE", "CONSUMED",
+            name="inv_chem_lot_status",
+        ),
+        default="QUARANTINE",
+        nullable=False,
+        server_default="QUARANTINE",
+    )
+
+
+class ChemPackagingConfiguration(Base, TenantMixin, TimestampMixin):
+    """V2D-CHM (Phase C0) — packaging configurations for a chemical
+    product variant: the container hierarchy (tank → bulk → fill → ship
+    unit) and the net/tare quantities used for bulk-to-pack and
+    pack-to-pack conversion records."""
+
+    __tablename__ = "chem_packaging_configuration"
+    __table_args__ = (
+        UniqueConstraint(
+            "tenant_id", "code", name="uq_inventory_chem_pkg_code"
+        ),
+        Index(
+            "ix_inventory_chem_pkg_variant",
+            "tenant_id", "product_variant_id",
+        ),
+        {"schema": "inventory"},
+    )
+
+    id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), primary_key=True, default=uuid4
+    )
+    code: Mapped[str] = mapped_column(String(64), nullable=False)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    product_variant_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("master.product_variant.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    package_type: Mapped[str] = mapped_column(
+        SAEnum(
+            "TANK", "BULK", "IBC", "TOTE", "DRUM", "PAIL", "BAG",
+            "BOTTLE", "CAN", "CARTON",
+            name="inv_chem_package_type",
+        ),
+        nullable=False,
+    )
+    container_level: Mapped[str] = mapped_column(
+        SAEnum(
+            "TANK", "BULK_BATCH", "FILL_LOT", "SHIP_UNIT",
+            name="inv_chem_container_level",
+        ),
+        default="SHIP_UNIT",
+        nullable=False,
+        server_default="SHIP_UNIT",
+    )
+    net_qty: Mapped[Decimal] = mapped_column(Numeric(20, 6), nullable=False)
+    net_uom_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("core.uom.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    tare_kg: Mapped[Decimal | None] = mapped_column(Numeric(20, 6))
+    units_per_parent: Mapped[int | None] = mapped_column(Integer)
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, default=True, nullable=False
+    )
+
+
+class ChemConversionLog(Base, TenantMixin, TimestampMixin):
+    """V2D-CHM (Phase C0, AI-version) — audit trail of the volumetric↔weight
+    conversion engine. Preserves both the operator-entered volume and the
+    SG-derived accounting mass plus the conversion context (SG, temperature)
+    and flags material variance against a prior expectation."""
+
+    __tablename__ = "chem_conversion_log"
+    __table_args__ = (
+        Index("ix_inventory_chem_conv_variant", "tenant_id", "product_variant_id"),
+        {"schema": "inventory"},
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    product_variant_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("master.product_variant.id", ondelete="SET NULL"),
+    )
+    lot_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("inventory.lot.id", ondelete="SET NULL"),
+    )
+    entered_qty: Mapped[Decimal] = mapped_column(Numeric(20, 6), nullable=False)
+    entered_unit: Mapped[str] = mapped_column(String(8), nullable=False)  # GAL | L
+    specific_gravity: Mapped[Decimal] = mapped_column(Numeric(8, 4), nullable=False)
+    converted_kg: Mapped[Decimal] = mapped_column(Numeric(20, 6), nullable=False)
+    temperature_c: Mapped[Decimal | None] = mapped_column(Numeric(6, 2))
+    has_variance: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, server_default="false",
+    )
+    variance_pct: Mapped[Decimal | None] = mapped_column(Numeric(8, 4))
+    context: Mapped[str | None] = mapped_column(String(64))
 
 
 class HandlingUnit(Base, TenantMixin, TimestampMixin):

@@ -23,3 +23,12 @@ from app.modules import analytics  # noqa: F401
 from app.modules import mes  # noqa: F401
 from app.modules import cutting  # noqa: F401
 from app.modules import iam  # noqa: F401
+
+# V2D-CHM — Specialty Chemicals edition (Goulston).
+from app.modules import formulation  # noqa: F401
+from app.modules import batch  # noqa: F401
+from app.modules import qa_release  # noqa: F401
+from app.modules import regulatory  # noqa: F401
+from app.modules import cts  # noqa: F401
+from app.modules import lab  # noqa: F401
+from app.modules import chem_ai  # noqa: F401

@@ -34,6 +34,14 @@ from app.modules.cutting.router import router as cutting_router
 from app.modules.iam.router import router as iam_router
 from app.modules.iam.admin_router import router as iam_admin_router
 from app.modules.iam.platform_router import router as iam_platform_router
+# V2D-CHM — Specialty Chemicals edition (Goulston).
+from app.modules.formulation.router import router as formulation_router
+from app.modules.batch.router import router as batch_router
+from app.modules.qa_release.router import router as qa_release_router
+from app.modules.regulatory.router import router as regulatory_router
+from app.modules.cts.router import router as cts_router
+from app.modules.lab.router import router as lab_router
+from app.modules.chem_ai.router import router as chem_ai_router
 
 
 @asynccontextmanager
@@ -182,6 +190,14 @@ def create_app() -> FastAPI:
     app.include_router(iam_router)
     app.include_router(iam_admin_router)
     app.include_router(iam_platform_router)
+    # V2D-CHM — Specialty Chemicals edition (Goulston).
+    app.include_router(formulation_router)
+    app.include_router(batch_router)
+    app.include_router(qa_release_router)
+    app.include_router(regulatory_router)
+    app.include_router(cts_router)
+    app.include_router(lab_router)
+    app.include_router(chem_ai_router)
 
     # R3 — additive suite-prefixed aliases. Every endpoint reachable
     # at /api/v1/<module>/... is now also reachable at
@@ -199,6 +215,10 @@ def create_app() -> FastAPI:
         Suite.HRM: [hr_router],
         Suite.SNM: [sales_router, master_router],
         Suite.AAI: [analytics_router, ai_router],
+        Suite.CHM: [
+            formulation_router, batch_router, qa_release_router,
+            regulatory_router, cts_router, lab_router, chem_ai_router,
+        ],
     }
     for suite, routers in suite_router_map.items():
         app.include_router(_build_suite_alias_router(suite, routers))

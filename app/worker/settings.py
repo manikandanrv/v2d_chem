@@ -15,7 +15,7 @@ from arq.connections import RedisSettings
 from arq.cron import cron
 
 from app.config import get_settings
-from app.worker.tasks import drain_replan_requests
+from app.worker.tasks import drain_replan_requests, scan_stability
 
 
 def _redis_settings() -> RedisSettings:
@@ -26,7 +26,7 @@ class WorkerSettings:
     """Arq picks this up via the CLI (``arq app.worker.settings.WorkerSettings``)."""
 
     redis_settings = _redis_settings()
-    functions = [drain_replan_requests]
+    functions = [drain_replan_requests, scan_stability]
 
     # Cron: every minute. The drain helper itself debounces by created_at,
     # so cron firing more often than the debounce window is fine — it
@@ -36,6 +36,11 @@ class WorkerSettings:
             drain_replan_requests,
             second={0},  # top of every minute
             run_at_startup=True,
+        ),
+        # V2D-CHM Phase C4 — daily chemical stability/retest scan (02:00).
+        cron(
+            scan_stability,
+            hour={2}, minute={0},
         ),
     ]
 

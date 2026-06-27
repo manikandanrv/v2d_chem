@@ -22,6 +22,7 @@ export const Suite = {
   SNM: "V2D-SNM",
   AAI: "V2D-AAI",
   AID: "V2D-AID",
+  CHM: "V2D-CHM",
 } as const;
 
 export type SuiteCode = (typeof Suite)[keyof typeof Suite];
@@ -87,6 +88,13 @@ export const SUITES: Record<SuiteCode, SuiteSpec> = {
     name: "AI Defect Management",
     summary:
       "Loom-state fabric grading (4-point), vision QC, voice-reported defect logging, anomaly detection.",
+    available: true,
+  },
+  [Suite.CHM]: {
+    code: Suite.CHM,
+    name: "Specialty Chemicals",
+    summary:
+      "Goulston specialty-chemical edition: formulation lifecycle, controlled batch manufacturing, QA release & COA, regulatory document control (SDS/TDS), customer technical service, and the laboratory / experimentation workbench.",
     available: true,
   },
 };

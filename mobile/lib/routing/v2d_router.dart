@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../auth/auth_controller.dart';
+import '../features/batch_capture/batch_capture_screen.dart';
+import '../features/sample_custody/sample_custody_screen.dart';
 import '../features/capture/capture_screen.dart';
 import '../features/enrollment/enrollment_screen.dart';
 import '../features/goods_receipt/goods_receipt_screen.dart';
@@ -75,6 +77,8 @@ GoRouter buildRouter(WidgetRef ref) {
       GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
       GoRoute(path: '/about', builder: (_, __) => const AboutScreen()),
       GoRoute(path: '/cost-centres', builder: (_, __) => const CostCentresScreen()),
+      GoRoute(path: '/batch-capture', builder: (_, __) => const BatchCaptureScreen()),
+      GoRoute(path: '/sample-custody', builder: (_, __) => const SampleCustodyScreen()),
       // Phase MMI-VOICE2 — new post-login landing.
       GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
       GoRoute(path: '/voice', builder: (_, __) => const VoiceScreen()),

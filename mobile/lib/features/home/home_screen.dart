@@ -111,6 +111,30 @@ class HomeScreen extends ConsumerWidget {
                             onTap: () => context.go('/stock'),
                           ),
                         ),
+                        const SizedBox(height: 16),
+                        Expanded(
+                          child: _Card(
+                            icon: Icons.science_outlined,
+                            iconColor: V2dColors.brand,
+                            label: 'Batch capture',
+                            subtitle:
+                                'In-process parameters · pH · temp · viscosity\n'
+                                'Capture against an open batch ticket',
+                            onTap: () => context.go('/batch-capture'),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Expanded(
+                          child: _Card(
+                            icon: Icons.qr_code_2_outlined,
+                            iconColor: V2dColors.brand,
+                            label: 'Sample custody',
+                            subtitle:
+                                'Hand off · return · dispose lab/retained samples\n'
+                                'Chain-of-custody capture',
+                            onTap: () => context.go('/sample-custody'),
+                          ),
+                        ),
                       ],
                     );
                   },

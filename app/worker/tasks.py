@@ -63,3 +63,36 @@ async def drain_replan_requests(ctx: dict) -> dict:
             sess.close()
 
     return {"tenants_processed": len(tenant_ids), "results": out}
+
+
+async def scan_stability(ctx: dict) -> dict:
+    """Arq task (V2D-CHM Phase C4): run the chemical stability/retest scan for
+    every active tenant — transition lots past expiry/retest and open retest
+    schedules. Idempotent, so a daily cron is safe."""
+    from app.modules.core_.models import Tenant
+    from app.modules.qa_release import stability_service
+
+    out: dict[str, dict] = {}
+    admin_session = SessionLocal()
+    try:
+        admin_session.execute(text("SELECT set_config('app.tenant_id', '', true)"))
+        tenant_ids = [
+            row[0] for row in admin_session.execute(
+                text("SELECT id FROM core.tenant WHERE is_active = true")
+            ).all()
+        ]
+    finally:
+        admin_session.close()
+
+    for tid in tenant_ids:
+        sess = SessionLocal()
+        try:
+            _set_tenant(sess, tid)
+            try:
+                out[str(tid)] = stability_service.run_stability_scan(sess, tenant_id=tid)
+            except Exception as e:  # noqa: BLE001
+                sess.rollback()
+                out[str(tid)] = {"error": str(e)}
+        finally:
+            sess.close()
+    return {"tenants_processed": len(tenant_ids), "results": out}

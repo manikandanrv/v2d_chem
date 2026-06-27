@@ -41,7 +41,7 @@ _ALWAYS_ALLOWED_MODULES: frozenset[str] = frozenset(
 
 # Lower-case suite codes accepted in the path (the alias scheme).
 _SUITE_PATH_CODES: frozenset[str] = frozenset(
-    {"ppq", "mmi", "anc", "hrm", "snm", "aai", "aid"}
+    {"ppq", "mmi", "anc", "hrm", "snm", "aai", "aid", "chm"}
 )
 
 _PATH_PREFIX = "/api/v1/"
